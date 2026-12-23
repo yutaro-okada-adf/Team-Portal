@@ -511,8 +511,10 @@
       letter-spacing: 0.02em;
     }
     .cal-th { padding: 9px 2px; border-right: 1px solid #2A2F3A; border-bottom: 1px solid #E2E8F0; }
-    .calendar-cell {
+.calendar-cell {
       min-height: 124px;
+      height: auto;
+      position: relative;
       border-right: 1px solid #E2E8F0;
       border-bottom: 1px solid #E2E8F0;
       padding: 6px;
@@ -523,10 +525,30 @@
     }
     @media (max-width: 640px) {
       .calendar-cell {
-        min-height: 92px;
-        padding: 4px 3px;
+        min-height: 86px;
+        height: auto;
+        padding: 3px 2px 22px;
+      }
+      .cal-th { font-size: 9px; padding: 6px 1px; }
+      .day-num { font-size: 10px; }
+      .cell-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        margin-bottom: 3px;
+      }
+      .cell-actions { gap: 1px; }
+      .quick-mark-btn { width: 13px; height: 13px; font-size: 8px; border-radius: 3px; }
+      .add-detail-btn {
+        position: absolute;
+        right: 2px;
+        bottom: 2px;
+        font-size: 8px;
+        padding: 1px 3px;
+        line-height: 1.2;
       }
     }
+    
     .calendar-cell:hover { background-color: #F8FAFC; }
     .calendar-cell.empty { background-color: #F8FAFC; }
     .cell-top {
@@ -580,7 +602,7 @@
       .quick-mark-btn { width: 17px; height: 17px; font-size: 9px; }
       .add-detail-btn { font-size: 9px; padding: 2px 4px; }
     }
-    .entries-wrap { display: flex; flex-direction: column; gap: 3px; overflow-y: auto; max-height: 105px; }
+.entries-wrap { display: flex; flex-direction: column; gap: 3px; overflow: visible; max-height: none; }
     .entry-badge {
       font-size: 11px;
       font-weight: 700;
@@ -594,10 +616,11 @@
     }
     @media (max-width: 640px) {
       .entry-badge {
-        font-size: 9px;
-        padding: 1px 3px;
+        font-size: 8px;
+        padding: 1px 2px;
+        line-height: 1.25;
       }
-      .unit-tag { display: none; }
+      .unit-tag, .status-mark, .note-text { display: none; }
     }
     .badge-ok { background-color: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
     .badge-pend { background-color: #FFFBEB; color: #92400E; border-color: #FDE68A; }
@@ -925,15 +948,15 @@
         <button class="modal-close" onclick="closeScheduleModal()">&times;</button>
       </div>
 
-      <p style="font-size:11px; font-weight:700; color:#64748B; margin-bottom:8px;">登録済みのメンバー状況</p>
+      <p style="font-size:11px; font-weight:700; color:#64748B; margin-bottom:8px;">登録済み</p>
       <div id="modalEntryList" class="modal-entry-list"></div>
 
       <hr style="border:none; border-top:1px solid #E2E8F0; margin:12px 0;">
 
-      <p style="font-size:12px; font-weight:800; color:#111827; margin-bottom:10px;"><span class="accent-orange">＋</span> 予定・出欠を追加する</p>
+      <p style="font-size:12px; font-weight:800; color:#111827; margin-bottom:10px;"><span class="accent-orange">＋</span> New Schedule</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
 <div id="modalDeptBox" class="hidden">
-          <label class="form-label">登録先部門（ADF）</label>
+          <label class="form-label">部門</label>
           <select id="modalDeptSelect" class="input-box" style="font-weight:700;">
             <option value="ALL">ALL</option>
             <option value="APEX">APEX</option>
@@ -942,7 +965,7 @@
         </div>
 
         <div id="modalUnitBox" class="hidden">
-          <label class="form-label">登録先ユニット（SUP / ADF）</label>
+          <label class="form-label">登録先</label>
           <select id="modalUnitSelect" class="input-box" style="font-weight:700;">
             <option value="ADF">ADF</option>
             <option value="SUP">SUP</option>
@@ -969,7 +992,7 @@
         </div>
 
         <input id="scheduleNoteInput" type="text" class="input-box" placeholder="備考（任意：例 21時〜OK、スクリム希望）">
-        <button class="btn-black" style="width:100%; padding:11px;" onclick="saveScheduleEntry()">追加する ＋</button>
+        <button class="btn-black" style="width:100%; padding:11px;" onclick="saveScheduleEntry()">＋ ADD</button>
       </div>
     </div>
   </div>
@@ -1302,9 +1325,10 @@ function getActiveUnitFilter() {
           const badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
           const deptLabel = special && item.dept ? `${escapeHtml(normalizeDept(item.dept))}/` : '';
           const unitPrefix = `<span class="unit-tag">${deptLabel}${escapeHtml(item.unit || '')}</span>`;
+         const noteHtml = item.note ? `<span class="note-text">(${escapeHtml(item.note)})</span>` : '';
           html += `
             <div class="entry-badge ${badgeClass}" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')" title="[${item.dept || currentUser.dept}/${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
-              ${unitPrefix}${item.status} ${escapeHtml(item.name)} ${item.note ? '(' + escapeHtml(item.note) + ')' : ''}
+              ${unitPrefix}<span class="status-mark">${item.status}</span> <span class="member-name">${escapeHtml(item.name)}</span> ${noteHtml}
             </div>
           `;
         });

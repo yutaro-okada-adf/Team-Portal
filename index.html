@@ -786,9 +786,9 @@
             <option value="VALORANT">部門: VALORANT</option>
           </select>
           <select id="supportUnitFilter" class="btn-header-outline hidden" onchange="renderAll()">
-            <option value="ALL">表示: ALL（TOP + FREE）</option>
-            <option value="TOP">表示: TOPのみ</option>
-            <option value="FREE">表示: FREEのみ</option>
+            <option value="ALL">表示: ALL</option>
+            <option value="TOP">表示: TOP</option>
+            <option value="FREE">表示: FREE</option>
           </select>
         </div>
 
@@ -932,17 +932,20 @@
 
       <p style="font-size:12px; font-weight:800; color:#111827; margin-bottom:10px;"><span class="accent-orange">＋</span> 予定・出欠を追加する</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <div id="modalDeptBox" class="hidden">
-          <label class="form-label">登録先部門（岡田・特別権限）</label>
+<div id="modalDeptBox" class="hidden">
+          <label class="form-label">登録先部門（ADF）</label>
           <select id="modalDeptSelect" class="input-box" style="font-weight:700;">
+            <option value="ALL">ALL</option>
             <option value="APEX">APEX</option>
             <option value="VALORANT">VALORANT</option>
           </select>
         </div>
 
         <div id="modalUnitBox" class="hidden">
-          <label class="form-label">登録先ユニット（SUPPORT / 岡田権限）</label>
+          <label class="form-label">登録先ユニット（SUP / ADF）</label>
           <select id="modalUnitSelect" class="input-box" style="font-weight:700;">
+            <option value="ADF">ADF</option>
+            <option value="SUP">SUP</option>
             <option value="TOP">TOP</option>
             <option value="FREE">FREE</option>
           </select>
@@ -1130,15 +1133,15 @@ const unitFilter = document.getElementById('supportUnitFilter');
       const prev = deptSelect.value;
       const depts = new Set(['APEX', 'VALORANT']);
 
-      Object.values(portalData.schedules || {}).forEach(list => {
+Object.values(portalData.schedules || {}).forEach(list => {
         (list || []).forEach(e => {
           const d = normalizeDept(e.dept);
-          if (d) depts.add(d);
+          if (d && d !== 'ALL') depts.add(d);
         });
       });
       (portalData.vods || []).forEach(v => {
         const d = normalizeDept(v.dept);
-        if (d) depts.add(d);
+        if (d && d !== 'ALL') depts.add(d);
       });
 
       const special = isSpecialOkada(currentUser);
@@ -1370,7 +1373,8 @@ function getActiveUnitFilter() {
 
       document.getElementById('modalDateTitle').textContent = `${dateStr} (${special ? '部門ALL/ADF' : currentUser.dept})`;
       document.getElementById('memberNameInput').value = currentUser.displayName;
-      document.getElementById('modalDeptSelect').value = defaultDept || 'APEX';
+      document.getElementById('modalDeptSelect').value = defaultDept || 'ALL';
+      document.getElementById('modalUnitSelect').value = special ? 'ADF' : (currentUser.role || 'TOP');
       document.getElementById('scheduleModal').classList.remove('hidden');
       renderModalEntries();
     }

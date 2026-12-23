@@ -767,7 +767,7 @@
   <!-- ==================== MAIN PORTAL SCREEN ==================== -->
   <div id="portalScreen" class="hidden" style="min-height:100vh; display:flex; flex-direction:column;">
     <div class="top-orange-line"></div>
-    <div id="syncBanner" class="loading-banner hidden">スプレッドシートと同期中...</div>
+    <div id="syncBanner" class="loading-banner hidden">ADD...</div>
 
     <header>
       <div class="brand-area">
@@ -1031,8 +1031,9 @@
       if (selectedVodId) loadYouTubeVideo();
     }
 
-    function setSyncing(isSyncing) {
+function setSyncing(isSyncing, text = 'ADD...') {
       const banner = document.getElementById('syncBanner');
+      if (text) banner.textContent = text;
       if (isSyncing) banner.classList.remove('hidden');
       else banner.classList.add('hidden');
     }
@@ -1164,11 +1165,12 @@ const unitFilter = document.getElementById('supportUnitFilter');
       setSyncing(true);
       try {
 // GAS側でFREE等が弾かれないよう、取得はALLで依頼し、画面側(filterScheduleEntries)で制御する
-        const res = await callGas({
+const res = await callGas({
           action: 'getData',
           dept: 'ALL',
-          role: 'ADF'
+          role: 'ADMIN'
         });
+        
         if (res.status === 'ok') {
           portalData.schedules = res.schedules || {};
           portalData.vods = res.vods || [];

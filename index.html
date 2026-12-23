@@ -159,7 +159,18 @@
     }
     header {
       background-color: #FFFFFF;
+header {
+      background-color: #FFFFFF;
       border-bottom: 1px solid #E2E8F0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
       padding: 0 32px;
       min-height: 58px;
       display: flex;
@@ -167,9 +178,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
     }
     .brand-area {
       display: flex;
@@ -251,9 +259,26 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .btn-header-outline:hover {
+.btn-header-outline:hover {
       background-color: #F8FAFC;
       border-color: #94A3B8;
+    }
+    .btn-header-logout {
+      background-color: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-header-logout:hover {
+      background-color: #E2E8F0;
+      color: #111827;
     }
     .user-name-label {
       font-size: 12px;
@@ -263,9 +288,9 @@
     }
 
     /* ==================== MOBILE HEADER & LAYOUT ==================== */
-    @media (max-width: 640px) {
-      header {
-        padding: 12px 16px;
+@media (max-width: 640px) {
+      .header-inner {
+        padding: 12px 14px;
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
@@ -811,14 +836,15 @@
     <div class="top-orange-line"></div>
     <div id="syncBanner" class="loading-banner hidden">ADD...</div>
 
-    <header>
-      <div class="brand-area">
-        <div class="brand-logo-wrap">
-          <span class="brand-main">ADD-FORM</span><span class="brand-sub-esports">.esports</span>
+<header>
+      <div class="header-inner">
+        <div class="brand-area">
+          <div class="brand-logo-wrap">
+            <span class="brand-main">ADD-FORM</span><span class="brand-sub-esports">.esports</span>
+          </div>
+          <span class="brand-divider"></span>
+          <span class="brand-subtitle">Team Portal</span>
         </div>
-        <span class="brand-divider"></span>
-        <span class="brand-subtitle">Team Portal</span>
-      </div>
 
       <div class="controls-area">
         <div id="portalFilterBox" class="filter-group hidden">
@@ -843,7 +869,7 @@
           <button class="btn-header-outline" onclick="fetchPortalData()">データ更新</button>
           <span class="header-mini-divider"></span>
           <span id="headerUserName" class="user-name-label">PLAYER 1</span>
-          <button class="btn-header-outline" onclick="logout()">ログアウト</button>
+          <button class="btn-header-logout" onclick="logout()">ログアウト</button>
         </div>
       </div>
     </header>

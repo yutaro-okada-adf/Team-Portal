@@ -1100,11 +1100,12 @@ const adf = isAdf(currentUser);
       document.getElementById('headerUserName').textContent = currentUser.displayName;
 
       document.getElementById('portalFilterBox').classList.remove('hidden');
-      const deptSelect = document.getElementById('deptFilter');
-      if (special) {
+const deptSelect = document.getElementById('deptFilter');
+      if (adf) {
         deptSelect.disabled = false;
         deptSelect.value = 'ALL';
       } else {
+        
         const myDept = normalizeDept(currentUser.dept);
         if (!Array.from(deptSelect.options).some(o => o.value === myDept) && myDept) {
           const opt = document.createElement('option');

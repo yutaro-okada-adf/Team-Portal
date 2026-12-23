@@ -365,7 +365,7 @@
     }
     .role-TOP { background-color: #FF5500; }
     .role-FREE { background-color: #2563EB; }
-    .role-SUPPORT, .role-ADMIN { background-color: #111827; }
+    .role-SUP, .role-ADF, .role-SUPPORT, .role-ADMIN { background-color: #111827; }
 
     /* ==================== COMMON CARDS & BUTTONS ==================== */
     .card {
@@ -985,17 +985,24 @@
 
     const SESSION_KEY = 'addform_portal_session_v1';
 
-    function isSpecialOkada(user = currentUser) {
+// OKADA（ADF）かどうか
+    function isAdf(user = currentUser) {
       if (!user) return false;
-      const idStr = String(user.id || '').toLowerCase();
-      const nameStr = String(user.displayName || '').toLowerCase();
-      return (
-        user.role === 'ADMIN' ||
-        user.role === 'SUPPORT' ||
-        idStr.includes('okada') ||
-        nameStr.includes('岡田') ||
-        nameStr.includes('okada')
-      );
+      const roleStr = String(user.role || '').toUpperCase();
+      const deptStr = normalizeDept(user.dept);
+      return roleStr === 'ADF' || deptStr === 'ALL';
+    }
+
+    // SUP（コーチ等）かどうか
+    function isSup(user = currentUser) {
+      if (!user) return false;
+      const roleStr = String(user.role || '').toUpperCase();
+      return roleStr === 'SUP' || roleStr === 'SUPPORT';
+    }
+
+    // 全部門・全権限の管理操作（ユニット選択など）が可能か
+    function isSpecialOkada(user = currentUser) {
+      return isAdf(user);
     }
 
     function normalizeDept(dept) {
@@ -1084,11 +1091,12 @@
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('portalScreen').classList.remove('hidden');
 
-      const special = isSpecialOkada(currentUser);
-      document.getElementById('headerDeptText').textContent = special ? 'ALL（特別権限）' : (currentUser.dept + '部門');
+const adf = isAdf(currentUser);
+      const sup = isSup(currentUser);
+      document.getElementById('headerDeptText').textContent = adf ? '部門ALL' : (currentUser.dept + '部門');
       const roleBadge = document.getElementById('headerRoleBadge');
-      roleBadge.textContent = special ? 'SPECIAL' : currentUser.role;
-      roleBadge.className = 'role-badge role-' + (special ? 'ADMIN' : currentUser.role);
+      roleBadge.textContent = adf ? 'ADF' : currentUser.role;
+      roleBadge.className = 'role-badge role-' + (adf ? 'ADF' : currentUser.role);
       document.getElementById('headerUserName').textContent = currentUser.displayName;
 
       document.getElementById('portalFilterBox').classList.remove('hidden');
@@ -1108,11 +1116,11 @@
         deptSelect.disabled = true;
       }
 
-      const unitFilter = document.getElementById('supportUnitFilter');
-      unitFilter.classList.toggle('hidden', !special);
-      document.getElementById('vodUnitSelect').classList.toggle('hidden', !special);
-      document.getElementById('modalDeptBox').classList.toggle('hidden', !special);
-      document.getElementById('modalUnitBox').classList.toggle('hidden', !special);
+const unitFilter = document.getElementById('supportUnitFilter');
+      unitFilter.classList.toggle('hidden', !(adf || sup));
+      document.getElementById('vodUnitSelect').classList.toggle('hidden', !(adf || sup));
+      document.getElementById('modalDeptBox').classList.toggle('hidden', !adf);
+      document.getElementById('modalUnitBox').classList.toggle('hidden', !(adf || sup));
     }
 
     function syncDeptFilterOptions() {
@@ -1154,11 +1162,11 @@
       if (!currentUser) return;
       setSyncing(true);
       try {
-        const special = isSpecialOkada(currentUser);
+// GAS側でFREE等が弾かれないよう、取得はALLで依頼し、画面側(filterScheduleEntries)で制御する
         const res = await callGas({
           action: 'getData',
-          dept: special ? 'ALL' : currentUser.dept,
-          role: special ? 'ADMIN' : currentUser.role
+          dept: 'ALL',
+          role: 'ADF'
         });
         if (res.status === 'ok') {
           portalData.schedules = res.schedules || {};
@@ -1180,9 +1188,9 @@
       return document.getElementById('deptFilter').value || 'ALL';
     }
 
-    function getActiveUnitFilter() {
-      if (!isSpecialOkada(currentUser)) {
-        return 'ALL'; // 部門内の全員分を表示
+function getActiveUnitFilter() {
+      if (!isAdf(currentUser) && !isSup(currentUser)) {
+        return 'ALL';
       }
       return document.getElementById('supportUnitFilter').value || 'ALL';
     }
@@ -1191,9 +1199,17 @@
       const deptFilter = getActiveDeptFilter();
       const unitFilter = getActiveUnitFilter();
       return (entries || []).filter(item => {
-        const itemDept = normalizeDept(item.dept || currentUser.dept);
+        const itemDept = normalizeDept(item.dept || '');
+        const itemUnit = String(item.unit || '').toUpperCase();
+
+        // OKADA（部門ALL または 権限ADF）の予定はどんな権限・フィルタでも全員に表示
+        if (itemDept === 'ALL' || itemUnit === 'ADF') return true;
+
+        // 部門フィルタ（ADF以外は自分の所属部門のみ）
         if (deptFilter !== 'ALL' && itemDept !== deptFilter) return false;
-        if (unitFilter !== 'ALL' && item.unit !== unitFilter) return false;
+
+        // ユニットフィルタ（TOP/FREEは 'ALL' なので同じ部門の全予定を表示）
+        if (unitFilter !== 'ALL' && itemUnit !== unitFilter) return false;
         return true;
       });
     }
@@ -1297,8 +1313,8 @@
       if (!currentUser) return;
       const special = isSpecialOkada(currentUser);
       const activeDept = getActiveDeptFilter();
-      const targetDept = special && activeDept !== 'ALL' ? activeDept : normalizeDept(currentUser.dept);
-      const targetUnit = special ? (document.getElementById('supportUnitFilter').value !== 'ALL' ? document.getElementById('supportUnitFilter').value : 'TOP') : (currentUser.role || 'TOP');
+      const targetDept = special ? (activeDept !== 'ALL' ? activeDept : 'ALL') : normalizeDept(currentUser.dept);
+      const targetUnit = special ? (document.getElementById('supportUnitFilter').value !== 'ALL' ? document.getElementById('supportUnitFilter').value : 'ADF') : (currentUser.role || 'TOP');
       const name = currentUser.displayName;
 
       const dayList = portalData.schedules[dateStr] || [];
@@ -1349,7 +1365,7 @@
       const activeDept = getActiveDeptFilter();
       const defaultDept = special && activeDept !== 'ALL' ? activeDept : normalizeDept(currentUser.dept);
 
-      document.getElementById('modalDateTitle').textContent = `${dateStr} (${special ? 'ALL/特別' : currentUser.dept})`;
+      document.getElementById('modalDateTitle').textContent = `${dateStr} (${special ? '部門ALL/ADF' : currentUser.dept})`;
       document.getElementById('memberNameInput').value = currentUser.displayName;
       document.getElementById('modalDeptSelect').value = defaultDept || 'APEX';
       document.getElementById('scheduleModal').classList.remove('hidden');

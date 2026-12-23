@@ -1385,7 +1385,7 @@ function getActiveUnitFilter() {
         const cell = document.createElement('div');
         cell.className = 'calendar-cell';
 
-        const dateClass = dayOfWeek === 0 ? 'text-sun' : (dayOfWeek === 6 ? 'text-sat' : '');
+        const dateClass = dayOfWeek === 0 ? 'text-sat' : (dayOfWeek === 6 ? 'text-sun' : '');
 
         let html = `
           <div class="cell-top">

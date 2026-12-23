@@ -1368,7 +1368,7 @@ function getActiveUnitFilter() {
       body.innerHTML = '';
 
       const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const daysInMonth = new Date(currentYear, currentMonth + 0, 0).getDate();
       const special = isSpecialOkada(currentUser);
 
       for (let i = 0; i < firstDay; i++) {

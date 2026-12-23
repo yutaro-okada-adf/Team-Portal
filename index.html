@@ -1173,11 +1173,10 @@ const adf = isAdf(currentUser);
 
       document.getElementById('portalFilterBox').classList.remove('hidden');
 const deptSelect = document.getElementById('deptFilter');
+      deptSelect.disabled = false;
       if (adf) {
-        deptSelect.disabled = false;
         deptSelect.value = 'ALL';
       } else {
-        
         const myDept = normalizeDept(currentUser.dept);
         if (!Array.from(deptSelect.options).some(o => o.value === myDept) && myDept) {
           const opt = document.createElement('option');
@@ -1186,7 +1185,6 @@ const deptSelect = document.getElementById('deptFilter');
           deptSelect.appendChild(opt);
         }
         deptSelect.value = myDept || 'ALL';
-        deptSelect.disabled = true;
       }
 
 const unitFilter = document.getElementById('supportUnitFilter');
@@ -1212,8 +1210,7 @@ Object.values(portalData.schedules || {}).forEach(list => {
         if (d && d !== 'ALL') depts.add(d);
       });
 
-      const special = isSpecialOkada(currentUser);
-      const currentVal = special ? prev : normalizeDept(currentUser.dept);
+const currentVal = prev || (isSpecialOkada(currentUser) ? 'ALL' : normalizeDept(currentUser.dept));
 
       deptSelect.innerHTML = '';
       const allOpt = document.createElement('option');
@@ -1255,10 +1252,7 @@ const res = await callGas({
       }
     }
 
-    function getActiveDeptFilter() {
-      if (!isSpecialOkada(currentUser)) {
-        return normalizeDept(currentUser.dept);
-      }
+function getActiveDeptFilter() {
       return document.getElementById('deptFilter').value || 'ALL';
     }
 
@@ -1511,7 +1505,8 @@ function getActiveUnitFilter() {
       }
     }
 
-    async function deleteScheduleEntry(entryId) {
+async function deleteScheduleEntry(entryId) {
+      if (!confirm('予定を削除しますか？')) return;
       setSyncing(true);
       try {
         await callGas({ action: 'deleteSchedule', entryId });

@@ -614,13 +614,32 @@
       text-overflow: ellipsis;
       cursor: pointer;
     }
-    @media (max-width: 640px) {
+@media (max-width: 640px) {
+      .cell-actions {
+        display: flex;
+        flex-wrap: wrap;
+        width: 28px;
+        gap: 2px;
+      }
+      .quick-mark-btn.quick-ok {
+        flex: 0 0 100%;
+        width: 26px;
+        height: 14px;
+        font-size: 8px;
+      }
+      .quick-mark-btn.quick-pend,
+      .quick-mark-btn.quick-ng {
+        flex: 0 0 calc(50% - 1px);
+        width: 13px;
+        height: 14px;
+        font-size: 8px;
+      }
       .entry-badge {
         font-size: 8px;
         padding: 1px 2px;
         line-height: 1.25;
       }
-      .unit-tag, .status-mark, .note-text { display: none; }
+      .unit-tag { display: none; }
     }
     .badge-ok { background-color: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
     .badge-pend { background-color: #FFFBEB; color: #92400E; border-color: #FDE68A; }
@@ -1325,10 +1344,9 @@ function getActiveUnitFilter() {
           const badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
           const deptLabel = special && item.dept ? `${escapeHtml(normalizeDept(item.dept))}/` : '';
           const unitPrefix = `<span class="unit-tag">${deptLabel}${escapeHtml(item.unit || '')}</span>`;
-         const noteHtml = item.note ? `<span class="note-text">(${escapeHtml(item.note)})</span>` : '';
-          html += `
+        html += `
             <div class="entry-badge ${badgeClass}" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')" title="[${item.dept || currentUser.dept}/${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
-              ${unitPrefix}<span class="status-mark">${item.status}</span> <span class="member-name">${escapeHtml(item.name)}</span> ${noteHtml}
+              ${unitPrefix}${item.status} ${escapeHtml(item.name)} ${item.note ? '(' + escapeHtml(item.note) + ')' : ''}
             </div>
           `;
         });

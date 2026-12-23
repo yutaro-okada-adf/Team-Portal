@@ -657,12 +657,11 @@
         height: 14px;
         font-size: 8px;
       }
-      .entry-badge {
+.entry-badge {
         font-size: 8px;
         padding: 1px 2px;
         line-height: 1.25;
       }
-      .unit-tag { display: none; }
     }
     .badge-ok { background-color: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
     .badge-pend { background-color: #FFFBEB; color: #92400E; border-color: #FDE68A; }
@@ -909,7 +908,7 @@
             </div>
           </div>
 
-          <div class="calendar-grid calendar-header">
+<div class="calendar-grid calendar-header">
             <div class="cal-th">MON (月)</div>
             <div class="cal-th">TUE (火)</div>
             <div class="cal-th">WED (水)</div>
@@ -1367,8 +1366,8 @@ function getActiveUnitFilter() {
       const body = document.getElementById('calendarBody');
       body.innerHTML = '';
 
-      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 0, 0).getDate();
+const firstDay = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const special = isSpecialOkada(currentUser);
 
       for (let i = 0; i < firstDay; i++) {
@@ -1385,7 +1384,7 @@ function getActiveUnitFilter() {
         const cell = document.createElement('div');
         cell.className = 'calendar-cell';
 
-        const dateClass = dayOfWeek === 0 ? 'text-sat' : (dayOfWeek === 6 ? 'text-sun' : '');
+        const dateClass = dayOfWeek === 6 ? 'text-sun' : (dayOfWeek === 5 ? 'text-sat' : '');
 
         let html = `
           <div class="cell-top">
@@ -1400,10 +1399,11 @@ function getActiveUnitFilter() {
           <div class="entries-wrap">
         `;
 
-        entries.forEach(item => {
+entries.forEach(item => {
           const badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
-          const deptLabel = special && item.dept ? `${escapeHtml(normalizeDept(item.dept))}/` : '';
-          const unitPrefix = `<span class="unit-tag">${deptLabel}${escapeHtml(item.unit || '')}</span>`;
+          const itemDept = normalizeDept(item.dept || currentUser.dept || 'ALL');
+          const itemUnit = String(item.unit || '').trim() || (itemDept === 'ALL' ? 'ADF' : (currentUser.role || 'TOP'));
+          const unitPrefix = `<span class="unit-tag">${escapeHtml(itemDept)}/${escapeHtml(itemUnit)}</span>`;
         html += `
             <div class="entry-badge ${badgeClass}" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')" title="[${item.dept || currentUser.dept}/${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
               ${unitPrefix}${item.status} ${escapeHtml(item.name)} ${item.note ? '(' + escapeHtml(item.note) + ')' : ''}
@@ -1417,12 +1417,14 @@ function getActiveUnitFilter() {
       }
     }
 
-    async function quickSetStatus(dateStr, status) {
+async function quickSetStatus(dateStr, status) {
       if (!currentUser) return;
       const special = isSpecialOkada(currentUser);
       const activeDept = getActiveDeptFilter();
+      const unitFilterVal = document.getElementById('supportUnitFilter').value;
+      const isSpecificUnit = unitFilterVal && unitFilterVal !== 'ALL' && unitFilterVal !== 'DEFAULT';
       const targetDept = special ? (activeDept !== 'ALL' ? activeDept : 'ALL') : normalizeDept(currentUser.dept);
-      const targetUnit = special ? (document.getElementById('supportUnitFilter').value !== 'ALL' ? document.getElementById('supportUnitFilter').value : 'ADF') : (currentUser.role || 'TOP');
+      const targetUnit = special ? (isSpecificUnit ? unitFilterVal : 'ADF') : (currentUser.role || 'TOP');
       const name = currentUser.displayName;
 
       const dayList = portalData.schedules[dateStr] || [];
@@ -1496,7 +1498,7 @@ function getActiveUnitFilter() {
       listEl.innerHTML = entries.map(item => `
         <div class="modal-entry-row">
           <div>
-            <span class="unit-tag">${escapeHtml(normalizeDept(item.dept || currentUser.dept))}/${escapeHtml(item.unit || '')}</span>
+            <span class="unit-tag">${escapeHtml(normalizeDept(item.dept || currentUser.dept || 'ALL'))}/${escapeHtml(String(item.unit || '').trim() || (normalizeDept(item.dept) === 'ALL' ? 'ADF' : (currentUser.role || 'TOP')))}</span>
             <strong>${item.status} ${escapeHtml(item.name)}</strong>
             ${item.note ? `<span style="color:#64748B; margin-left:6px;">(${escapeHtml(item.note)})</span>` : ''}
           </div>

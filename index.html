@@ -1011,8 +1011,9 @@
 
         <div id="modalUnitBox" class="hidden">
           <label class="form-label">登録先</label>
-          <select id="modalUnitSelect" class="input-box" style="font-weight:700;">
+<select id="modalUnitSelect" class="input-box" style="font-weight:700;">
             <option value="ADF">ADF</option>
+            <option value="OKADA">OKADA</option>
             <option value="SUP">SUP</option>
             <option value="TOP">TOP</option>
             <option value="FREE">FREE</option>
@@ -1188,7 +1189,17 @@ const deptSelect = document.getElementById('deptFilter');
       }
 
 const unitFilter = document.getElementById('supportUnitFilter');
-      unitFilter.classList.toggle('hidden', !(adf || sup));
+      unitFilter.classList.remove('hidden');
+      unitFilter.innerHTML = `
+        <option value="DEFAULT">表示: DEFAULT</option>
+        <option value="ALL">表示: ALL</option>
+        <option value="TOP">表示: TOP</option>
+        <option value="FREE">表示: FREE</option>
+        <option value="SUP">表示: SUP</option>
+        <option value="ADF">表示: ADF</option>
+        <option value="OKADA">表示: OKADA</option>
+      `;
+      unitFilter.value = 'DEFAULT';
       document.getElementById('vodUnitSelect').classList.toggle('hidden', !(adf || sup));
       document.getElementById('modalDeptBox').classList.toggle('hidden', !adf);
       document.getElementById('modalUnitBox').classList.toggle('hidden', !(adf || sup));
@@ -1257,27 +1268,57 @@ function getActiveDeptFilter() {
     }
 
 function getActiveUnitFilter() {
-      if (!isAdf(currentUser) && !isSup(currentUser)) {
-        return 'ALL';
-      }
-      return document.getElementById('supportUnitFilter').value || 'ALL';
+      const el = document.getElementById('supportUnitFilter');
+      return (el && el.value) ? el.value : 'DEFAULT';
+    }
+
+    function isOkadaEntry(item) {
+      const itemDept = normalizeDept(item.dept || '');
+      const itemUnit = String(item.unit || '').toUpperCase();
+      return itemDept === 'ALL' || itemUnit === 'ADF' || itemUnit === 'OKADA';
     }
 
     function filterScheduleEntries(entries) {
       const deptFilter = getActiveDeptFilter();
       const unitFilter = getActiveUnitFilter();
+      const roleStr = String(currentUser?.role || '').toUpperCase();
+      const adf = isAdf(currentUser);
+
       return (entries || []).filter(item => {
         const itemDept = normalizeDept(item.dept || '');
         const itemUnit = String(item.unit || '').toUpperCase();
+        const isOkada = isOkadaEntry(item);
 
-        // OKADA（部門ALL または 権限ADF）の予定はどんな権限・フィルタでも全員に表示
-        if (itemDept === 'ALL' || itemUnit === 'ADF') return true;
+        // 部門フィルターが指定されている場合（OKADA/ALL予定は常時表示）
+        if (deptFilter !== 'ALL' && !isOkada && itemDept !== deptFilter) {
+          return false;
+        }
 
-        // 部門フィルタ（ADF以外は自分の所属部門のみ）
-        if (deptFilter !== 'ALL' && itemDept !== deptFilter) return false;
+        // フィルターで特定の対象（TOP / FREE / SUP / ADF / OKADA）が選ばれた場合
+        if (unitFilter === 'OKADA' || unitFilter === 'ADF') {
+          return isOkada || itemUnit === unitFilter;
+        }
+        if (unitFilter !== 'ALL' && unitFilter !== 'DEFAULT') {
+          return itemUnit === unitFilter;
+        }
 
-        // ユニットフィルタ（TOP/FREEは 'ALL' なので同じ部門の全予定を表示）
-        if (unitFilter !== 'ALL' && itemUnit !== unitFilter) return false;
+        // 「表示: ALL」が選ばれた場合
+        if (unitFilter === 'ALL') {
+          return true;
+        }
+
+        // 「表示: DEFAULT」時の権限別デフォルト表示
+        if (adf) return true;
+        if (roleStr === 'TOP') {
+          return itemUnit === 'TOP' || itemUnit === 'SUP' || isOkada;
+        }
+        if (roleStr === 'FREE') {
+          return itemUnit === 'FREE' || itemUnit === 'SUP' || isOkada;
+        }
+        if (roleStr === 'SUP' || roleStr === 'SUPPORT') {
+          return itemUnit === 'TOP' || isOkada;
+        }
+
         return true;
       });
     }
@@ -1572,10 +1613,11 @@ async function deleteScheduleEntry(entryId) {
       const unitFilter = getActiveUnitFilter();
       const special = isSpecialOkada(currentUser);
 
-      let vods = (portalData.vods || []).filter(v => {
+let vods = (portalData.vods || []).filter(v => {
         const vDept = normalizeDept(v.dept || currentUser.dept);
+        const vUnit = String(v.unit || '').toUpperCase();
         if (deptFilter !== 'ALL' && vDept !== deptFilter) return false;
-        if (unitFilter !== 'ALL' && v.unit !== unitFilter) return false;
+        if (unitFilter !== 'ALL' && unitFilter !== 'DEFAULT' && vUnit !== unitFilter) return false;
         return true;
       });
 

@@ -20,6 +20,24 @@
     .accent-orange { color: #FF5500; }
     .hidden { display: none !important; }
 
+    /* ==================== BRAND LOGO (PC/MOBILE完全統一) ==================== */
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .brand-main {
+      font-size: 20px;
+      font-weight: 900;
+      color: #111111;
+    }
+    .brand-sub-esports {
+      font-size: 13px;
+      font-weight: 800;
+      color: #111111;
+    }
+
     /* ==================== LOGIN SCREEN ==================== */
     .login-wrapper {
       min-height: 100vh;
@@ -48,20 +66,19 @@
       height: 5px;
       background-color: #FF5500;
     }
-    .login-logo {
-      font-size: 24px;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: -0.02em;
-      color: #0F172A;
-      margin-bottom: 6px;
+    .login-logo-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
     }
+    .login-logo-box .brand-main { font-size: 24px; }
+    .login-logo-box .brand-sub-esports { font-size: 15px; }
     .login-sub {
       text-align: center;
       font-size: 11px;
       font-weight: 700;
       color: #64748B;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       margin-bottom: 18px;
     }
     .login-catch {
@@ -87,18 +104,18 @@
       padding: 12px 14px;
       font-size: 14px;
       font-family: inherit;
-      color: #0F172A;
+      color: #111111;
       transition: all 0.15s ease;
     }
     .login-input::placeholder { color: #94A3B8; }
     .login-input:focus {
       outline: none;
-      border-color: #0F172A;
+      border-color: #111111;
       background-color: #FFFFFF;
     }
     .btn-login-submit {
       width: 100%;
-      background-color: #0F172A;
+      background-color: #111827;
       color: #FFFFFF;
       font-weight: 700;
       font-size: 14px;
@@ -114,7 +131,7 @@
       gap: 6px;
       transition: background-color 0.15s ease;
     }
-    .btn-login-submit:hover { background-color: #1E293B; }
+    .btn-login-submit:hover { background-color: #1F2937; }
     .btn-login-submit:disabled { opacity: 0.5; cursor: not-allowed; }
     .login-footer-note {
       text-align: center;
@@ -134,12 +151,17 @@
       text-align: center;
     }
 
-    /* ==================== HEADER ==================== */
+    /* ==================== HEADER (ANALYTICS PC/MOBILE完全統一) ==================== */
+    .top-orange-line {
+      height: 5px;
+      background-color: #FF5500;
+      width: 100%;
+    }
     header {
       background-color: #FFFFFF;
       border-bottom: 1px solid #E2E8F0;
-      padding: 0 24px;
-      min-height: 56px;
+      padding: 0 32px;
+      min-height: 58px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -153,17 +175,11 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 10px 0;
-    }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #0F172A;
+      padding: 12px 0;
     }
     .brand-divider {
       width: 1px;
-      height: 18px;
+      height: 20px;
       background-color: #CBD5E1;
     }
     .brand-subtitle {
@@ -178,6 +194,22 @@
       gap: 10px;
       padding: 8px 0;
     }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .user-action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-mini-divider {
+      width: 1px;
+      height: 16px;
+      background-color: #CBD5E1;
+    }
     nav.tab-nav {
       display: flex;
       background-color: #F1F5F9;
@@ -186,24 +218,25 @@
       border: 1px solid #E2E8F0;
     }
     .tab-btn {
-      padding: 5px 14px;
+      padding: 5px 12px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .tab-btn.active {
-      background-color: #0F172A;
+      background-color: #111827;
       color: #FFFFFF;
     }
     .tab-btn.inactive {
       background-color: transparent;
       color: #475569;
     }
-    .tab-btn.inactive:hover { color: #0F172A; }
+    .tab-btn.inactive:hover { color: #111827; }
 
     .btn-header-outline {
       background-color: #FFFFFF;
@@ -212,9 +245,10 @@
       font-size: 12px;
       font-weight: 700;
       font-family: inherit;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .btn-header-outline:hover {
@@ -224,29 +258,66 @@
     .user-name-label {
       font-size: 12px;
       font-weight: 800;
-      color: #0F172A;
-      padding: 0 4px;
+      color: #111827;
+      white-space: nowrap;
     }
 
-    /* ==================== SUB BANNER (SLOGAN BAR) ==================== */
+    /* ==================== MOBILE HEADER & LAYOUT ==================== */
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .brand-area {
+        width: 100%;
+        padding: 0;
+        gap: 12px;
+      }
+      .brand-logo-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .brand-main { font-size: 19px; }
+      .brand-sub-esports { font-size: 12px; }
+      .brand-divider { height: 28px; }
+      .controls-area {
+        width: 100%;
+        padding: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .user-action-row {
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 2px;
+      }
+    }
+
+    /* ==================== SUB BANNER (SLOGAN BAR - ANALYTICS完全統一) ==================== */
     .main-container {
       flex: 1;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 24px 32px;
+      padding: 20px 32px 36px;
+    }
+    @media (max-width: 640px) {
+      .main-container { padding: 14px 14px 28px; }
     }
     .slogan-bar {
       background-color: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 10px;
-      padding: 12px 18px;
+      padding: 14px 20px;
       margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     }
     .slogan-left {
@@ -256,18 +327,19 @@
       font-size: 13px;
       font-weight: 800;
       color: #1E293B;
+      line-height: 1.4;
     }
     .slogan-bar-accent {
       width: 4px;
-      height: 16px;
+      height: 18px;
       background-color: #FF5500;
       border-radius: 2px;
-      display: inline-block;
+      flex-shrink: 0;
     }
     .slogan-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
       font-weight: 700;
       color: #64748B;
@@ -278,11 +350,11 @@
       gap: 6px;
       background-color: #F8FAFC;
       border: 1px solid #E2E8F0;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 800;
-      color: #0F172A;
+      color: #111827;
     }
     .role-badge {
       font-size: 10px;
@@ -293,7 +365,7 @@
     }
     .role-TOP { background-color: #FF5500; }
     .role-FREE { background-color: #2563EB; }
-    .role-SUPPORT, .role-ADMIN { background-color: #0F172A; }
+    .role-SUPPORT, .role-ADMIN { background-color: #111827; }
 
     /* ==================== COMMON CARDS & BUTTONS ==================== */
     .card {
@@ -303,10 +375,13 @@
       padding: 20px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
+    @media (max-width: 640px) {
+      .card { padding: 14px; }
+    }
     .card-header-dark {
-      background-color: #0F172A;
+      background-color: #181B22;
       color: #FFFFFF;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 12px 12px 0 0;
       font-size: 13px;
       font-weight: 800;
@@ -326,8 +401,8 @@
     .section-title {
       font-size: 13px;
       font-weight: 800;
-      color: #0F172A;
-      margin-bottom: 14px;
+      color: #111827;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -347,15 +422,15 @@
       padding: 9px 12px;
       font-size: 13px;
       font-family: inherit;
-      color: #0F172A;
+      color: #111827;
     }
     .input-box:focus {
       outline: none;
-      border-color: #0F172A;
+      border-color: #111827;
       background-color: #FFFFFF;
     }
     .btn-black {
-      background-color: #0F172A;
+      background-color: #181B22;
       color: #FFFFFF;
       font-weight: 700;
       font-size: 12px;
@@ -367,17 +442,18 @@
       white-space: nowrap;
       transition: background-color 0.15s ease;
     }
-    .btn-black:hover { background-color: #1E293B; }
+    .btn-black:hover { background-color: #272B36; }
     .btn-gray {
-      padding: 6px 12px;
+      padding: 6px 10px;
       background-color: #F8FAFC;
       border: 1px solid #E2E8F0;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       font-family: inherit;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-gray:hover { background-color: #F1F5F9; }
 
@@ -387,13 +463,35 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .cal-title-group { display: flex; align-items: center; gap: 14px; }
-    .cal-month-label { font-size: 18px; font-weight: 900; color: #0F172A; }
-    .legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; color: #475569; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .cal-title-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .cal-title-group { width: 100%; }
+    }
+    .cal-month-label {
+      font-size: 17px;
+      font-weight: 900;
+      color: #111827;
+      white-space: nowrap;
+    }
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 4px; }
     .dot-ok { background-color: #10B981; }
     .dot-pend { background-color: #F59E0B; }
     .dot-ng { background-color: #EF4444; }
@@ -405,70 +503,120 @@
     }
     .calendar-header {
       border-top: 1px solid #E2E8F0;
-      background-color: #0F172A;
+      background-color: #181B22;
       color: #FFFFFF;
       text-align: center;
       font-weight: 700;
       font-size: 11px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
     }
-    .cal-th { padding: 9px 4px; border-right: 1px solid #1E293B; border-bottom: 1px solid #E2E8F0; }
+    .cal-th { padding: 9px 2px; border-right: 1px solid #2A2F3A; border-bottom: 1px solid #E2E8F0; }
     .calendar-cell {
-      min-height: 125px;
+      min-height: 124px;
       border-right: 1px solid #E2E8F0;
       border-bottom: 1px solid #E2E8F0;
-      padding: 8px;
-      cursor: pointer;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       background-color: #FFFFFF;
       transition: background-color 0.12s ease;
     }
+    @media (max-width: 640px) {
+      .calendar-cell {
+        min-height: 92px;
+        padding: 4px 3px;
+      }
+    }
     .calendar-cell:hover { background-color: #F8FAFC; }
-    .calendar-cell.empty { background-color: #F8FAFC; cursor: default; }
-    .cell-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .day-num { font-size: 13px; font-weight: 800; color: #1E293B; }
+    .calendar-cell.empty { background-color: #F8FAFC; }
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .day-num { font-size: 12px; font-weight: 800; color: #1E293B; }
     .text-sun { color: #EF4444; }
     .text-sat { color: #3B82F6; }
-    .add-hint {
-      opacity: 0;
-      background-color: #0F172A;
+    .cell-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .quick-mark-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .quick-mark-btn:hover { transform: scale(1.06); }
+    .quick-ok { color: #065F46; border-color: #A7F3D0; background-color: #ECFDF5; }
+    .quick-pend { color: #92400E; border-color: #FDE68A; background-color: #FFFBEB; }
+    .quick-ng { color: #991B1B; border-color: #FECACA; background-color: #FEF2F2; }
+    .add-detail-btn {
+      background-color: #181B22;
       color: #FFFFFF;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .calendar-cell:hover .add-hint { opacity: 1; }
-    .entries-wrap { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: 110px; }
+    .add-detail-btn:hover { background-color: #FF5500; }
+    @media (max-width: 640px) {
+      .quick-mark-btn { width: 17px; height: 17px; font-size: 9px; }
+      .add-detail-btn { font-size: 9px; padding: 2px 4px; }
+    }
+    .entries-wrap { display: flex; flex-direction: column; gap: 3px; overflow-y: auto; max-height: 105px; }
     .entry-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 6px;
-      border-radius: 5px;
+      padding: 2px 5px;
+      border-radius: 4px;
       border: 1px solid;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .entry-badge {
+        font-size: 9px;
+        padding: 1px 3px;
+      }
+      .unit-tag { display: none; }
     }
     .badge-ok { background-color: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
     .badge-pend { background-color: #FFFBEB; color: #92400E; border-color: #FDE68A; }
     .badge-ng { background-color: #FEF2F2; color: #991B1B; border-color: #FECACA; }
     .unit-tag {
       font-size: 9px;
-      background: rgba(15, 23, 42, 0.1);
+      background: rgba(17, 24, 39, 0.08);
       padding: 1px 4px;
       border-radius: 3px;
       margin-right: 4px;
     }
 
     /* ==================== VOD REVIEW TAB ==================== */
-    .vod-layout { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
+    .vod-layout { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; }
     @media (max-width: 1024px) { .vod-layout { grid-template-columns: 1fr; } }
-    .vod-col { display: flex; flex-direction: column; gap: 16px; }
+    .vod-col { display: flex; flex-direction: column; gap: 14px; }
     .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .player-wrapper {
-      background-color: #0F172A;
+      background-color: #181B22;
       border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
@@ -492,7 +640,7 @@
       padding: 12px;
       border-radius: 8px;
       border: 1px solid #E2E8F0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -510,7 +658,7 @@
     }
     .ts-item:hover { border-color: #CBD5E1; }
     .ts-time-btn {
-      background-color: #0F172A;
+      background-color: #181B22;
       color: #FFFFFF;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 700;
@@ -522,7 +670,7 @@
     }
     .ts-time-btn:hover { background-color: #FF5500; }
     .ts-comment { font-size: 13px; color: #1E293B; flex: 1; line-height: 1.45; word-break: break-word; }
-    .btn-del-text { background: none; border: none; color: #EF4444; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .btn-del-text { background: none; border: none; color: #EF4444; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
     .btn-del-text:hover { text-decoration: underline; }
 
     /* ==================== MODAL ==================== */
@@ -541,13 +689,13 @@
       border-radius: 14px;
       max-width: 440px;
       width: 100%;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
       border: 1px solid #E2E8F0;
     }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .modal-close { background: none; border: none; font-size: 22px; font-weight: 700; color: #64748B; cursor: pointer; }
-    .modal-entry-list { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; margin-bottom: 14px; }
+    .modal-entry-list { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; margin-bottom: 12px; }
     .modal-entry-row {
       display: flex;
       align-items: center;
@@ -573,7 +721,7 @@
       cursor: pointer;
     }
     .loading-banner {
-      background: #0F172A;
+      background: #181B22;
       color: #FFFFFF;
       text-align: center;
       font-size: 11px;
@@ -588,8 +736,10 @@
   <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="loginScreen" class="login-wrapper">
     <div class="login-card">
-      <div class="login-logo">
-        ADD-FORM<span class="accent-orange">.</span>esports
+      <div class="login-logo-box">
+        <div class="brand-logo-wrap">
+          <span class="brand-main">ADD-FORM</span><span class="brand-sub-esports">.esports</span>
+        </div>
       </div>
       <div class="login-sub">ADD-FORM.esports Team Portal</div>
       <div class="login-catch">あなたの『カタチ』に新しい <span class="accent-orange">＋</span> を。</div>
@@ -616,20 +766,26 @@
 
   <!-- ==================== MAIN PORTAL SCREEN ==================== -->
   <div id="portalScreen" class="hidden" style="min-height:100vh; display:flex; flex-direction:column;">
+    <div class="top-orange-line"></div>
     <div id="syncBanner" class="loading-banner hidden">スプレッドシートと同期中...</div>
 
     <header>
       <div class="brand-area">
-        <h1 class="brand-title">
-          ADD-FORM<span class="accent-orange">.</span>esports
-        </h1>
+        <div class="brand-logo-wrap">
+          <span class="brand-main">ADD-FORM</span><span class="brand-sub-esports">.esports</span>
+        </div>
         <span class="brand-divider"></span>
         <span class="brand-subtitle">Team Portal</span>
       </div>
 
       <div class="controls-area">
-        <div id="supportFilterBox" class="hidden" style="display:flex; align-items:center; gap:6px;">
-          <select id="supportUnitFilter" class="btn-header-outline" onchange="renderAll()">
+        <div id="portalFilterBox" class="filter-group hidden">
+          <select id="deptFilter" class="btn-header-outline" onchange="renderAll()">
+            <option value="ALL">部門: ALL</option>
+            <option value="APEX">部門: APEX</option>
+            <option value="VALORANT">部門: VALORANT</option>
+          </select>
+          <select id="supportUnitFilter" class="btn-header-outline hidden" onchange="renderAll()">
             <option value="ALL">表示: ALL（TOP + FREE）</option>
             <option value="TOP">表示: TOPのみ</option>
             <option value="FREE">表示: FREEのみ</option>
@@ -641,9 +797,12 @@
           <button id="tabBtnVod" class="tab-btn inactive" onclick="switchTab('vod')">VOD Review</button>
         </nav>
 
-        <button class="btn-header-outline" onclick="fetchPortalData()">データ更新</button>
-        <span id="headerUserName" class="user-name-label">PLAYER 1</span>
-        <button class="btn-header-outline" onclick="logout()">ログアウト</button>
+        <div class="user-action-row">
+          <button class="btn-header-outline" onclick="fetchPortalData()">データ更新</button>
+          <span class="header-mini-divider"></span>
+          <span id="headerUserName" class="user-name-label">PLAYER 1</span>
+          <button class="btn-header-outline" onclick="logout()">ログアウト</button>
+        </div>
       </div>
     </header>
 
@@ -668,7 +827,7 @@
           <div class="cal-toolbar">
             <div class="cal-title-group">
               <h2 id="currentMonthLabel" class="cal-month-label">2026年 12月</h2>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:5px;">
                 <button class="btn-gray" onclick="changeMonth(-1)">◀ 前月</button>
                 <button class="btn-gray" onclick="resetToToday()">今月</button>
                 <button class="btn-gray" onclick="changeMonth(1)">翌月 ▶</button>
@@ -678,7 +837,7 @@
               <span><span class="dot dot-ok"></span>○ 参加</span>
               <span><span class="dot dot-pend"></span>△ 未確定</span>
               <span><span class="dot dot-ng"></span>× 不参加</span>
-              <span style="color:#94A3B8;">※日付枠をクリックして出欠を追加</span>
+              <span style="color:#94A3B8;">※各枠の ○ / △ / × で即登録、＋追加で詳細入力</span>
             </div>
           </div>
 
@@ -710,20 +869,20 @@
                     <option value="TOP">TOP用</option>
                     <option value="FREE">FREE用</option>
                   </select>
-                  <input id="vodTitleInput" type="text" class="input-box" style="flex:1;" placeholder="タイトル（例：12/23 スクリム）">
-                  <input id="vodUrlInput" type="text" class="input-box" style="flex:1;" placeholder="YouTube URLを貼り付け">
+                  <input id="vodTitleInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="タイトル（例：12/23 スクリム）">
+                  <input id="vodUrlInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="YouTube URLを貼り付け">
                   <button class="btn-black" onclick="addVod()">追加 ＋</button>
                 </div>
               </div>
             </div>
 
-            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-              <div style="display:flex; align-items:center; gap:10px; flex:1;">
-                <span class="dot-orange"></span>
-                <label style="font-size:12px; font-weight:800; color:#334155; white-space:nowrap;">視聴中の動画:</label>
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+                <span class="dot-orange" style="flex-shrink:0;"></span>
+                <label style="font-size:12px; font-weight:800; color:#334155; white-space:nowrap;">動画:</label>
                 <select id="vodSelect" class="input-box" style="font-weight:700;" onchange="selectVod()"></select>
               </div>
-              <button class="btn-del-text" onclick="deleteCurrentVod()">動画を削除</button>
+              <button class="btn-del-text" onclick="deleteCurrentVod()">削除</button>
             </div>
 
             <div class="player-wrapper">
@@ -741,7 +900,7 @@
 
               <div class="ts-form-box">
                 <div class="form-row">
-                  <input id="tsTimeInput" type="text" class="input-box" style="max-width:125px; font-family:monospace; font-weight:700;" placeholder="時間 (例: 12:34)">
+                  <input id="tsTimeInput" type="text" class="input-box" style="max-width:120px; font-family:monospace; font-weight:700;" placeholder="時間 (12:34)">
                   <button type="button" class="btn-gray" onclick="grabCurrentTime()">⏱ 今の時間を取得</button>
                 </div>
                 <div class="form-row">
@@ -762,19 +921,27 @@
   <div id="scheduleModal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modalDateTitle" style="font-size:16px; font-weight:900; color:#0F172A;">2026-12-23</h3>
+        <h3 id="modalDateTitle" style="font-size:16px; font-weight:900; color:#111827;">2026-12-23</h3>
         <button class="modal-close" onclick="closeScheduleModal()">&times;</button>
       </div>
 
       <p style="font-size:11px; font-weight:700; color:#64748B; margin-bottom:8px;">登録済みのメンバー状況</p>
       <div id="modalEntryList" class="modal-entry-list"></div>
 
-      <hr style="border:none; border-top:1px solid #E2E8F0; margin:14px 0;">
+      <hr style="border:none; border-top:1px solid #E2E8F0; margin:12px 0;">
 
-      <p style="font-size:12px; font-weight:800; color:#0F172A; margin-bottom:10px;"><span class="accent-orange">＋</span> 予定・出欠を追加する</p>
+      <p style="font-size:12px; font-weight:800; color:#111827; margin-bottom:10px;"><span class="accent-orange">＋</span> 予定・出欠を追加する</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
+        <div id="modalDeptBox" class="hidden">
+          <label class="form-label">登録先部門（岡田・特別権限）</label>
+          <select id="modalDeptSelect" class="input-box" style="font-weight:700;">
+            <option value="APEX">APEX</option>
+            <option value="VALORANT">VALORANT</option>
+          </select>
+        </div>
+
         <div id="modalUnitBox" class="hidden">
-          <label class="form-label">登録先ユニット（SUPPORT権限）</label>
+          <label class="form-label">登録先ユニット（SUPPORT / 岡田権限）</label>
           <select id="modalUnitSelect" class="input-box" style="font-weight:700;">
             <option value="TOP">TOP</option>
             <option value="FREE">FREE</option>
@@ -785,7 +952,7 @@
           <label class="form-label">表示名</label>
           <input id="memberNameInput" type="text" class="input-box" placeholder="表示名">
         </div>
-        
+
         <div class="radio-group">
           <label class="radio-label" style="background:#ECFDF5; border-color:#A7F3D0; color:#065F46;">
             <input type="radio" name="statusRadio" value="○" checked> ○ 参加
@@ -817,6 +984,23 @@
     let ytApiReady = false;
 
     const SESSION_KEY = 'addform_portal_session_v1';
+
+    function isSpecialOkada(user = currentUser) {
+      if (!user) return false;
+      const idStr = String(user.id || '').toLowerCase();
+      const nameStr = String(user.displayName || '').toLowerCase();
+      return (
+        user.role === 'ADMIN' ||
+        user.role === 'SUPPORT' ||
+        idStr.includes('okada') ||
+        nameStr.includes('岡田') ||
+        nameStr.includes('okada')
+      );
+    }
+
+    function normalizeDept(dept) {
+      return String(dept || '').toUpperCase().replace(/部門$/, '').trim();
+    }
 
     window.onload = () => {
       const today = new Date();
@@ -900,30 +1084,86 @@
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('portalScreen').classList.remove('hidden');
 
-      document.getElementById('headerDeptText').textContent = currentUser.dept + '部門';
+      const special = isSpecialOkada(currentUser);
+      document.getElementById('headerDeptText').textContent = special ? 'ALL（特別権限）' : (currentUser.dept + '部門');
       const roleBadge = document.getElementById('headerRoleBadge');
-      roleBadge.textContent = currentUser.role;
-      roleBadge.className = 'role-badge role-' + currentUser.role;
+      roleBadge.textContent = special ? 'SPECIAL' : currentUser.role;
+      roleBadge.className = 'role-badge role-' + (special ? 'ADMIN' : currentUser.role);
       document.getElementById('headerUserName').textContent = currentUser.displayName;
 
-      const isSupport = (currentUser.role === 'SUPPORT' || currentUser.role === 'ADMIN');
-      document.getElementById('supportFilterBox').classList.toggle('hidden', !isSupport);
-      document.getElementById('vodUnitSelect').classList.toggle('hidden', !isSupport);
-      document.getElementById('modalUnitBox').classList.toggle('hidden', !isSupport);
+      document.getElementById('portalFilterBox').classList.remove('hidden');
+      const deptSelect = document.getElementById('deptFilter');
+      if (special) {
+        deptSelect.disabled = false;
+        deptSelect.value = 'ALL';
+      } else {
+        const myDept = normalizeDept(currentUser.dept);
+        if (!Array.from(deptSelect.options).some(o => o.value === myDept) && myDept) {
+          const opt = document.createElement('option');
+          opt.value = myDept;
+          opt.textContent = '部門: ' + myDept;
+          deptSelect.appendChild(opt);
+        }
+        deptSelect.value = myDept || 'ALL';
+        deptSelect.disabled = true;
+      }
+
+      const unitFilter = document.getElementById('supportUnitFilter');
+      unitFilter.classList.toggle('hidden', !special);
+      document.getElementById('vodUnitSelect').classList.toggle('hidden', !special);
+      document.getElementById('modalDeptBox').classList.toggle('hidden', !special);
+      document.getElementById('modalUnitBox').classList.toggle('hidden', !special);
+    }
+
+    function syncDeptFilterOptions() {
+      const deptSelect = document.getElementById('deptFilter');
+      const prev = deptSelect.value;
+      const depts = new Set(['APEX', 'VALORANT']);
+
+      Object.values(portalData.schedules || {}).forEach(list => {
+        (list || []).forEach(e => {
+          const d = normalizeDept(e.dept);
+          if (d) depts.add(d);
+        });
+      });
+      (portalData.vods || []).forEach(v => {
+        const d = normalizeDept(v.dept);
+        if (d) depts.add(d);
+      });
+
+      const special = isSpecialOkada(currentUser);
+      const currentVal = special ? prev : normalizeDept(currentUser.dept);
+
+      deptSelect.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = '部門: ALL';
+      deptSelect.appendChild(allOpt);
+
+      Array.from(depts).sort().forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = '部門: ' + d;
+        deptSelect.appendChild(opt);
+      });
+
+      deptSelect.value = Array.from(deptSelect.options).some(o => o.value === currentVal) ? currentVal : 'ALL';
     }
 
     async function fetchPortalData() {
       if (!currentUser) return;
       setSyncing(true);
       try {
+        const special = isSpecialOkada(currentUser);
         const res = await callGas({
           action: 'getData',
-          dept: currentUser.dept,
-          role: currentUser.role
+          dept: special ? 'ALL' : currentUser.dept,
+          role: special ? 'ADMIN' : currentUser.role
         });
         if (res.status === 'ok') {
           portalData.schedules = res.schedules || {};
           portalData.vods = res.vods || [];
+          syncDeptFilterOptions();
           renderAll();
         }
       } catch (err) {
@@ -933,11 +1173,29 @@
       }
     }
 
-    function getActiveUnitFilter() {
-      if (currentUser.role !== 'SUPPORT' && currentUser.role !== 'ADMIN') {
-        return currentUser.role;
+    function getActiveDeptFilter() {
+      if (!isSpecialOkada(currentUser)) {
+        return normalizeDept(currentUser.dept);
       }
-      return document.getElementById('supportUnitFilter').value;
+      return document.getElementById('deptFilter').value || 'ALL';
+    }
+
+    function getActiveUnitFilter() {
+      if (!isSpecialOkada(currentUser)) {
+        return 'ALL'; // 部門内の全員分を表示
+      }
+      return document.getElementById('supportUnitFilter').value || 'ALL';
+    }
+
+    function filterScheduleEntries(entries) {
+      const deptFilter = getActiveDeptFilter();
+      const unitFilter = getActiveUnitFilter();
+      return (entries || []).filter(item => {
+        const itemDept = normalizeDept(item.dept || currentUser.dept);
+        if (deptFilter !== 'ALL' && itemDept !== deptFilter) return false;
+        if (unitFilter !== 'ALL' && item.unit !== unitFilter) return false;
+        return true;
+      });
     }
 
     function renderAll() {
@@ -987,8 +1245,7 @@
 
       const firstDay = new Date(currentYear, currentMonth, 1).getDay();
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      const unitFilter = getActiveUnitFilter();
-      const isSupport = (currentUser.role === 'SUPPORT' || currentUser.role === 'ADMIN');
+      const special = isSpecialOkada(currentUser);
 
       for (let i = 0; i < firstDay; i++) {
         const emptyCell = document.createElement('div');
@@ -998,31 +1255,33 @@
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        let entries = portalData.schedules[dateStr] || [];
-        if (unitFilter !== 'ALL') {
-          entries = entries.filter(e => e.unit === unitFilter);
-        }
+        const entries = filterScheduleEntries(portalData.schedules[dateStr] || []);
 
         const dayOfWeek = (firstDay + day - 1) % 7;
         const cell = document.createElement('div');
         cell.className = 'calendar-cell';
-        cell.onclick = () => openScheduleModal(dateStr);
 
-        let dateClass = dayOfWeek === 0 ? 'text-sun' : (dayOfWeek === 6 ? 'text-sat' : '');
+        const dateClass = dayOfWeek === 0 ? 'text-sun' : (dayOfWeek === 6 ? 'text-sat' : '');
 
         let html = `
           <div class="cell-top">
             <span class="day-num ${dateClass}">${day}</span>
-            <span class="add-hint">＋追加</span>
+            <div class="cell-actions">
+              <button type="button" class="quick-mark-btn quick-ok" title="○ 参加で即登録" onclick="event.stopPropagation(); quickSetStatus('${dateStr}', '○')">○</button>
+              <button type="button" class="quick-mark-btn quick-pend" title="△ 未確定で即登録" onclick="event.stopPropagation(); quickSetStatus('${dateStr}', '△')">△</button>
+              <button type="button" class="quick-mark-btn quick-ng" title="× 不参加で即登録" onclick="event.stopPropagation(); quickSetStatus('${dateStr}', '×')">×</button>
+              <button type="button" class="add-detail-btn" title="備考・ユニットを指定して追加" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')">＋追加</button>
+            </div>
           </div>
           <div class="entries-wrap">
         `;
 
         entries.forEach(item => {
-          let badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
-          const unitPrefix = isSupport ? `<span class="unit-tag">${escapeHtml(item.unit)}</span>` : '';
+          const badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
+          const deptLabel = special && item.dept ? `${escapeHtml(normalizeDept(item.dept))}/` : '';
+          const unitPrefix = `<span class="unit-tag">${deptLabel}${escapeHtml(item.unit || '')}</span>`;
           html += `
-            <div class="entry-badge ${badgeClass}" title="[${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
+            <div class="entry-badge ${badgeClass}" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')" title="[${item.dept || currentUser.dept}/${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
               ${unitPrefix}${item.status} ${escapeHtml(item.name)} ${item.note ? '(' + escapeHtml(item.note) + ')' : ''}
             </div>
           `;
@@ -1034,10 +1293,65 @@
       }
     }
 
+    async function quickSetStatus(dateStr, status) {
+      if (!currentUser) return;
+      const special = isSpecialOkada(currentUser);
+      const activeDept = getActiveDeptFilter();
+      const targetDept = special && activeDept !== 'ALL' ? activeDept : normalizeDept(currentUser.dept);
+      const targetUnit = special ? (document.getElementById('supportUnitFilter').value !== 'ALL' ? document.getElementById('supportUnitFilter').value : 'TOP') : (currentUser.role || 'TOP');
+      const name = currentUser.displayName;
+
+      const dayList = portalData.schedules[dateStr] || [];
+      const existing = dayList.find(
+        e => e.name === name && normalizeDept(e.dept || currentUser.dept) === targetDept && e.unit === targetUnit
+      );
+
+      setSyncing(true);
+      try {
+        if (existing) {
+          if (existing.id) {
+            await callGas({ action: 'deleteSchedule', entryId: existing.id });
+          }
+          portalData.schedules[dateStr] = dayList.filter(e => e !== existing);
+        }
+
+        const res = await callGas({
+          action: 'addSchedule',
+          dept: targetDept,
+          unit: targetUnit,
+          date: dateStr,
+          name: name,
+          status: status,
+          note: existing ? (existing.note || '') : ''
+        });
+
+        if (res.status === 'ok') {
+          if (!portalData.schedules[dateStr]) portalData.schedules[dateStr] = [];
+          portalData.schedules[dateStr].push({
+            id: res.id,
+            dept: targetDept,
+            unit: targetUnit,
+            name: name,
+            status: status,
+            note: existing ? (existing.note || '') : ''
+          });
+          syncDeptFilterOptions();
+          renderCalendar();
+        }
+      } finally {
+        setSyncing(false);
+      }
+    }
+
     function openScheduleModal(dateStr) {
       selectedDateStr = dateStr;
-      document.getElementById('modalDateTitle').textContent = `${dateStr} (${currentUser.dept})`;
+      const special = isSpecialOkada(currentUser);
+      const activeDept = getActiveDeptFilter();
+      const defaultDept = special && activeDept !== 'ALL' ? activeDept : normalizeDept(currentUser.dept);
+
+      document.getElementById('modalDateTitle').textContent = `${dateStr} (${special ? 'ALL/特別' : currentUser.dept})`;
       document.getElementById('memberNameInput').value = currentUser.displayName;
+      document.getElementById('modalDeptSelect').value = defaultDept || 'APEX';
       document.getElementById('scheduleModal').classList.remove('hidden');
       renderModalEntries();
     }
@@ -1048,11 +1362,7 @@
 
     function renderModalEntries() {
       const listEl = document.getElementById('modalEntryList');
-      const unitFilter = getActiveUnitFilter();
-      let entries = portalData.schedules[selectedDateStr] || [];
-      if (unitFilter !== 'ALL') {
-        entries = entries.filter(e => e.unit === unitFilter);
-      }
+      const entries = filterScheduleEntries(portalData.schedules[selectedDateStr] || []);
 
       if (entries.length === 0) {
         listEl.innerHTML = '<p style="font-size:12px; color:#94A3B8;">まだ登録がありません</p>';
@@ -1061,7 +1371,7 @@
       listEl.innerHTML = entries.map(item => `
         <div class="modal-entry-row">
           <div>
-            <span class="unit-tag">${escapeHtml(item.unit)}</span>
+            <span class="unit-tag">${escapeHtml(normalizeDept(item.dept || currentUser.dept))}/${escapeHtml(item.unit || '')}</span>
             <strong>${item.status} ${escapeHtml(item.name)}</strong>
             ${item.note ? `<span style="color:#64748B; margin-left:6px;">(${escapeHtml(item.note)})</span>` : ''}
           </div>
@@ -1075,14 +1385,15 @@
       if (!name) { alert('表示名を入力してください'); return; }
       const status = document.querySelector('input[name="statusRadio"]:checked').value;
       const note = document.getElementById('scheduleNoteInput').value.trim();
-      const isSupport = (currentUser.role === 'SUPPORT' || currentUser.role === 'ADMIN');
-      const targetUnit = isSupport ? document.getElementById('modalUnitSelect').value : currentUser.role;
+      const special = isSpecialOkada(currentUser);
+      const targetDept = special ? document.getElementById('modalDeptSelect').value : normalizeDept(currentUser.dept);
+      const targetUnit = special ? document.getElementById('modalUnitSelect').value : (currentUser.role || 'TOP');
 
       setSyncing(true);
       try {
         const res = await callGas({
           action: 'addSchedule',
-          dept: currentUser.dept,
+          dept: targetDept,
           unit: targetUnit,
           date: selectedDateStr,
           name: name,
@@ -1093,13 +1404,14 @@
           if (!portalData.schedules[selectedDateStr]) portalData.schedules[selectedDateStr] = [];
           portalData.schedules[selectedDateStr].push({
             id: res.id,
-            dept: currentUser.dept,
+            dept: targetDept,
             unit: targetUnit,
             name: name,
             status: status,
             note: note
           });
           document.getElementById('scheduleNoteInput').value = '';
+          syncDeptFilterOptions();
           renderModalEntries();
           renderCalendar();
         }
@@ -1133,8 +1445,8 @@
       const videoId = extractYouTubeId(url);
       if (!videoId) { alert('有効なYouTubeのURLを入力してください'); return; }
 
-      const isSupport = (currentUser.role === 'SUPPORT' || currentUser.role === 'ADMIN');
-      const targetUnit = isSupport ? document.getElementById('vodUnitSelect').value : currentUser.role;
+      const special = isSpecialOkada(currentUser);
+      const targetUnit = special ? document.getElementById('vodUnitSelect').value : (currentUser.role || 'TOP');
       const finalTitle = title || `無題のVOD (${new Date().toLocaleDateString()})`;
 
       setSyncing(true);
@@ -1170,12 +1482,16 @@
 
     function renderVodSelector() {
       const select = document.getElementById('vodSelect');
+      const deptFilter = getActiveDeptFilter();
       const unitFilter = getActiveUnitFilter();
-      const isSupport = (currentUser.role === 'SUPPORT' || currentUser.role === 'ADMIN');
-      let vods = portalData.vods || [];
-      if (unitFilter !== 'ALL') {
-        vods = vods.filter(v => v.unit === unitFilter);
-      }
+      const special = isSpecialOkada(currentUser);
+
+      let vods = (portalData.vods || []).filter(v => {
+        const vDept = normalizeDept(v.dept || currentUser.dept);
+        if (deptFilter !== 'ALL' && vDept !== deptFilter) return false;
+        if (unitFilter !== 'ALL' && v.unit !== unitFilter) return false;
+        return true;
+      });
 
       select.innerHTML = '';
       if (vods.length === 0) {
@@ -1190,7 +1506,7 @@
       vods.forEach(v => {
         const opt = document.createElement('option');
         opt.value = v.id;
-        opt.textContent = isSupport ? `[${v.unit}] ${v.title}` : v.title;
+        opt.textContent = special ? `[${normalizeDept(v.dept || '')}/${v.unit}] ${v.title}` : v.title;
         select.appendChild(opt);
       });
 

@@ -33,8 +33,8 @@
       color: #111111;
     }
     .brand-sub-esports {
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       color: #111111;
     }
 
@@ -72,7 +72,7 @@
       margin-bottom: 8px;
     }
     .login-logo-box .brand-main { font-size: 24px; }
-    .login-logo-box .brand-sub-esports { font-size: 15px; }
+    .login-logo-box .brand-sub-esports { font-size: 18px; }
     .login-sub {
       text-align: center;
       font-size: 11px;
@@ -1048,7 +1048,7 @@
 
       errEl.classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = '認証中...';
+      btn.textContent = '...';
 
       try {
         const res = await callGas({ action: 'login', id, password });

@@ -216,34 +216,6 @@
       height: 16px;
       background-color: #CBD5E1;
     }
-    nav.tab-nav {
-      display: flex;
-      background-color: #F1F5F9;
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid #E2E8F0;
-    }
-    .tab-btn {
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .tab-btn.active {
-      background-color: #111827;
-      color: #FFFFFF;
-    }
-    .tab-btn.inactive {
-      background-color: transparent;
-      color: #475569;
-    }
-    .tab-btn.inactive:hover { color: #111827; }
-
     .btn-header-outline {
       background-color: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -257,7 +229,7 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-.btn-header-outline:hover {
+    .btn-header-outline:hover {
       background-color: #F8FAFC;
       border-color: #94A3B8;
     }
@@ -286,7 +258,7 @@
     }
 
     /* ==================== MOBILE HEADER & LAYOUT ==================== */
-@media (max-width: 640px) {
+    @media (max-width: 640px) {
       .header-inner {
         padding: 12px 14px;
         flex-direction: column;
@@ -401,41 +373,12 @@
     @media (max-width: 640px) {
       .card { padding: 14px; }
     }
-    .card-header-dark {
-      background-color: #181B22;
-      color: #FFFFFF;
-      padding: 13px 18px;
-      border-radius: 12px 12px 0 0;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card-with-dark-header {
-      background-color: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-      overflow: hidden;
-    }
-    .card-body-padded { padding: 18px; }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #111827;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dot-orange {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: #FF5500;
-      display: inline-block;
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
     }
     .input-box {
       width: 100%;
@@ -479,6 +422,17 @@
       white-space: nowrap;
     }
     .btn-gray:hover { background-color: #F1F5F9; }
+    .btn-del-text {
+      background: none;
+      border: none;
+      color: #EF4444;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-del-text:hover { text-decoration: underline; }
 
     /* ==================== SCHEDULE TAB ==================== */
     .cal-toolbar {
@@ -534,7 +488,7 @@
       letter-spacing: 0.02em;
     }
     .cal-th { padding: 9px 2px; border-right: 1px solid #2A2F3A; border-bottom: 1px solid #E2E8F0; }
-.calendar-cell {
+    .calendar-cell {
       min-height: 124px;
       height: auto;
       position: relative;
@@ -571,7 +525,7 @@
         line-height: 1.2;
       }
     }
-    
+
     .calendar-cell:hover { background-color: #F8FAFC; }
     .calendar-cell.empty { background-color: #F8FAFC; }
     .cell-top {
@@ -589,7 +543,7 @@
       align-items: center;
       gap: 2px;
     }
-.quick-mark-btn {
+    .quick-mark-btn {
       width: 20px;
       height: 20px;
       border-radius: 4px;
@@ -614,7 +568,7 @@
         font-size: 14px;
       }
     }
-    
+
     .quick-mark-btn:hover { transform: scale(1.06); }
     .quick-ok { color: #065F46; border-color: #A7F3D0; background-color: #ECFDF5; }
     .quick-pend { color: #92400E; border-color: #FDE68A; background-color: #FFFBEB; }
@@ -635,7 +589,7 @@
       .quick-mark-btn { width: 17px; height: 17px; font-size: 9px; }
       .add-detail-btn { font-size: 9px; padding: 2px 4px; }
     }
-.entries-wrap { display: flex; flex-direction: column; gap: 3px; overflow: visible; max-height: none; }
+    .entries-wrap { display: flex; flex-direction: column; gap: 3px; overflow: visible; max-height: none; }
     .entry-badge {
       font-size: 11px;
       font-weight: 700;
@@ -647,7 +601,7 @@
       text-overflow: ellipsis;
       cursor: pointer;
     }
-@media (max-width: 640px) {
+    @media (max-width: 640px) {
       .cell-actions {
         display: flex;
         flex-wrap: wrap;
@@ -667,7 +621,7 @@
         height: 14px;
         font-size: 8px;
       }
-.entry-badge {
+      .entry-badge {
         font-size: 8px;
         padding: 1px 2px;
         line-height: 1.25;
@@ -683,69 +637,6 @@
       border-radius: 3px;
       margin-right: 4px;
     }
-
-    /* ==================== VOD REVIEW TAB ==================== */
-    .vod-layout { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; }
-    @media (max-width: 1024px) { .vod-layout { grid-template-columns: 1fr; } }
-    .vod-col { display: flex; flex-direction: column; gap: 14px; }
-    .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .player-wrapper {
-      background-color: #181B22;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      width: 100%;
-      border: 1px solid #E2E8F0;
-    }
-    .player-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #94A3B8;
-      padding: 24px;
-      text-align: center;
-    }
-    #ytPlayerContainer { width: 100%; height: 100%; }
-    .ts-form-box {
-      background-color: #F8FAFC;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #E2E8F0;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ts-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; }
-    .ts-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      background-color: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .ts-item:hover { border-color: #CBD5E1; }
-    .ts-time-btn {
-      background-color: #181B22;
-      color: #FFFFFF;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-    }
-    .ts-time-btn:hover { background-color: #FF5500; }
-    .ts-comment { font-size: 13px; color: #1E293B; flex: 1; line-height: 1.45; word-break: break-word; }
-    .btn-del-text { background: none; border: none; color: #EF4444; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
-    .btn-del-text:hover { text-decoration: underline; }
 
     /* ==================== MODAL ==================== */
     .modal-overlay {
@@ -843,7 +734,7 @@
     <div class="top-orange-line"></div>
     <div id="syncBanner" class="loading-banner hidden">ADD...</div>
 
-<header>
+    <header>
       <div class="header-inner">
         <div class="brand-area">
           <div class="brand-logo-wrap">
@@ -853,33 +744,28 @@
           <span class="brand-subtitle">Team Portal</span>
         </div>
 
-      <div class="controls-area">
-        <div id="portalFilterBox" class="filter-group hidden">
-          <select id="deptFilter" class="btn-header-outline" onchange="renderAll()">
-            <option value="ALL">部門: ALL</option>
-            <option value="APEX">部門: APEX</option>
-            <option value="VALORANT">部門: VALORANT</option>
-          </select>
-          <select id="supportUnitFilter" class="btn-header-outline hidden" onchange="renderAll()">
-            <option value="ALL">表示: ALL</option>
-            <option value="TOP">表示: TOP</option>
-            <option value="FREE">表示: FREE</option>
-            <option value="SUP">表示: SUP</option>
-          </select>
-        </div>
+        <div class="controls-area">
+          <div id="portalFilterBox" class="filter-group hidden">
+            <select id="deptFilter" class="btn-header-outline" onchange="renderCalendar()">
+              <option value="ALL">部門: ALL</option>
+              <option value="APEX">部門: APEX</option>
+              <option value="VALORANT">部門: VALORANT</option>
+            </select>
+            <select id="supportUnitFilter" class="btn-header-outline hidden" onchange="renderCalendar()">
+              <option value="ALL">表示: ALL</option>
+              <option value="TOP">表示: TOP</option>
+              <option value="FREE">表示: FREE</option>
+              <option value="SUP">表示: SUP</option>
+            </select>
+          </div>
 
-        <nav class="tab-nav">
-          <button id="tabBtnSchedule" class="tab-btn active" onclick="switchTab('schedule')">Schedule</button>
-          <button id="tabBtnVod" class="tab-btn inactive" onclick="switchTab('vod')">VOD Review</button>
-        </nav>
-
-        <div class="user-action-row">
-          <button class="btn-header-outline" onclick="fetchPortalData()">データ更新</button>
-          <span class="header-mini-divider"></span>
-          <span id="headerUserName" class="user-name-label">PLAYER 1</span>
-<button class="btn-header-logout" onclick="logout()">ログアウト</button>
+          <div class="user-action-row">
+            <button class="btn-header-outline" onclick="fetchPortalData()">データ更新</button>
+            <span class="header-mini-divider"></span>
+            <span id="headerUserName" class="user-name-label">PLAYER 1</span>
+            <button class="btn-header-logout" onclick="logout()">ログアウト</button>
+          </div>
         </div>
-      </div>
       </div>
     </header>
 
@@ -898,7 +784,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 1: SCHEDULE ==================== -->
+      <!-- ==================== SCHEDULE ==================== -->
       <section id="tabSchedule">
         <div class="card">
           <div class="cal-toolbar">
@@ -918,7 +804,7 @@
             </div>
           </div>
 
-<div class="calendar-grid calendar-header">
+          <div class="calendar-grid calendar-header">
             <div class="cal-th">MON (月)</div>
             <div class="cal-th">TUE (火)</div>
             <div class="cal-th">WED (水)</div>
@@ -929,66 +815,6 @@
           </div>
 
           <div id="calendarBody" class="calendar-grid"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 2: VOD REVIEW ==================== -->
-      <section id="tabVod" class="hidden">
-        <div class="vod-layout">
-          <div class="vod-col">
-            <div class="card-with-dark-header">
-              <div class="card-header-dark">
-                <span class="accent-orange">＋</span> New VOD Log
-              </div>
-              <div class="card-body-padded">
-                <div class="form-row">
-                  <select id="vodUnitSelect" class="input-box hidden" style="max-width:110px; font-weight:700;">
-                    <option value="TOP">TOP用</option>
-                    <option value="FREE">FREE用</option>
-                  </select>
-                  <input id="vodTitleInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="保存タイトル（例：12/23 スクリム）">
-                  <input id="vodUrlInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="YouTube URLを貼り付け">
-                  <button class="btn-black" onclick="addVod()">ADD +</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-                <span class="dot-orange" style="flex-shrink:0;"></span>
-                <label style="font-size:12px; font-weight:800; color:#334155; white-space:nowrap;">動画:</label>
-                <select id="vodSelect" class="input-box" style="font-weight:700;" onchange="selectVod()"></select>
-              </div>
-              <button class="btn-del-text" onclick="deleteCurrentVod()">削除</button>
-            </div>
-
-            <div class="player-wrapper">
-              <div id="playerPlaceholder" class="player-placeholder">
-                <p style="font-weight:700; font-size:14px; margin-bottom:6px; color:#E2E8F0;">動画が選択されていません</p>
-                <p style="font-size:12px;">上の「New VOD Log」からYouTubeのURLを追加してください</p>
-              </div>
-              <div id="ytPlayerContainer" class="hidden"></div>
-            </div>
-          </div>
-
-          <div class="vod-col">
-            <div class="card" style="flex:1; display:flex; flex-direction:column;">
-              <h3 class="section-title"><span class="dot-orange"></span>タイムスタンプ ＆ 振り返りメモ</h3>
-
-              <div class="ts-form-box">
-                <div class="form-row">
-                  <input id="tsTimeInput" type="text" class="input-box" style="max-width:120px; font-family:monospace; font-weight:700;" placeholder="時間 (12:34)">
-                  <button type="button" class="btn-gray" onclick="grabCurrentTime()">⏱ 今の動画時間を取得</button>
-                </div>
-                <div class="form-row">
-                  <input id="tsCommentInput" type="text" class="input-box" style="flex:1;" placeholder="気づき・改善点・コメントを入力...">
-                  <button class="btn-black" onclick="addTimestamp()">ADD +</button>
-                </div>
-              </div>
-
-              <div id="timestampList" class="ts-list"></div>
-            </div>
-          </div>
         </div>
       </section>
     </div>
@@ -1009,7 +835,7 @@
 
       <p style="font-size:12px; font-weight:800; color:#111827; margin-bottom:10px;"><span class="accent-orange">＋</span> New Schedule</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-<div id="modalDeptBox" class="hidden">
+        <div id="modalDeptBox" class="hidden">
           <label class="form-label">部門</label>
           <select id="modalDeptSelect" class="input-box" style="font-weight:700;">
             <option value="ALL">ALL</option>
@@ -1020,7 +846,7 @@
 
         <div id="modalUnitBox" class="hidden">
           <label class="form-label">登録先</label>
-<select id="modalUnitSelect" class="input-box" style="font-weight:700;">
+          <select id="modalUnitSelect" class="input-box" style="font-weight:700;">
             <option value="ADF">ADF</option>
             <option value="OKADA">OKADA</option>
             <option value="SUP">SUP</option>
@@ -1056,20 +882,17 @@
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyMokPj1rfNk2nIfUISlvh3PpQDj0JQ_NHUUh2i5LRIJXsw94osF-aydcgh1Hue3hTahw/exec";
 
     let currentUser = null;
-    let portalData = { schedules: {}, vods: [] };
+    let portalData = { schedules: {} };
     let currentYear = 2026;
     let currentMonth = 11;
     let selectedDateStr = '';
-    let selectedVodId = null;
-let ytPlayer = null;
-    let ytApiReady = false;
     let autoSyncTimer = null;
     let isFetchingPortalData = false;
 
     const SESSION_KEY = 'addform_portal_session_v1';
     const AUTO_SYNC_INTERVAL_MS = 10000;
 
-// OKADA（ADF）かどうか
+    // OKADA（ADF）かどうか
     function isAdf(user = currentUser) {
       if (!user) return false;
       const roleStr = String(user.role || '').toUpperCase();
@@ -1098,11 +921,7 @@ let ytPlayer = null;
       currentYear = today.getFullYear();
       currentMonth = today.getMonth();
 
-      const tag = document.createElement('script');
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.getElementsByTagName('script')[0].parentNode.insertBefore(tag, document.getElementsByTagName('script')[0]);
-
-const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       if (saved && saved.user && (Date.now() - saved.timestamp < 24 * 60 * 60 * 1000)) {
         currentUser = saved.user;
         initPortalUI();
@@ -1138,12 +957,7 @@ const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       }
     }
 
-    function onYouTubeIframeAPIReady() {
-      ytApiReady = true;
-      if (selectedVodId) loadYouTubeVideo();
-    }
-
-function setSyncing(isSyncing, text = 'ADD...') {
+    function setSyncing(isSyncing, text = 'ADD...') {
       const banner = document.getElementById('syncBanner');
       if (text) banner.textContent = text;
       if (isSyncing) banner.classList.remove('hidden');
@@ -1178,7 +992,7 @@ function setSyncing(isSyncing, text = 'ADD...') {
             user: currentUser,
             timestamp: Date.now()
           }));
-initPortalUI();
+          initPortalUI();
           await fetchPortalData();
           startAutoSync();
         } else {
@@ -1194,7 +1008,7 @@ initPortalUI();
       }
     }
 
-function logout() {
+    function logout() {
       stopAutoSync();
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
@@ -1206,7 +1020,7 @@ function logout() {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('portalScreen').classList.remove('hidden');
 
-const adf = isAdf(currentUser);
+      const adf = isAdf(currentUser);
       const sup = isSup(currentUser);
       document.getElementById('headerDeptText').textContent = adf ? '部門ALL' : (currentUser.dept + '部門');
       const roleBadge = document.getElementById('headerRoleBadge');
@@ -1215,7 +1029,7 @@ const adf = isAdf(currentUser);
       document.getElementById('headerUserName').textContent = currentUser.displayName;
 
       document.getElementById('portalFilterBox').classList.remove('hidden');
-const deptSelect = document.getElementById('deptFilter');
+      const deptSelect = document.getElementById('deptFilter');
       deptSelect.disabled = false;
       if (adf) {
         deptSelect.value = 'ALL';
@@ -1230,7 +1044,7 @@ const deptSelect = document.getElementById('deptFilter');
         deptSelect.value = myDept || 'ALL';
       }
 
-const unitFilter = document.getElementById('supportUnitFilter');
+      const unitFilter = document.getElementById('supportUnitFilter');
       unitFilter.classList.remove('hidden');
       unitFilter.innerHTML = `
         <option value="ALL">表示: ALL</option>
@@ -1241,7 +1055,6 @@ const unitFilter = document.getElementById('supportUnitFilter');
         <option value="OKADA">表示: OKADA</option>
       `;
       unitFilter.value = 'DEFAULT';
-      document.getElementById('vodUnitSelect').classList.toggle('hidden', !(adf || sup));
       document.getElementById('modalDeptBox').classList.toggle('hidden', !adf);
       document.getElementById('modalUnitBox').classList.toggle('hidden', !(adf || sup));
     }
@@ -1251,18 +1064,14 @@ const unitFilter = document.getElementById('supportUnitFilter');
       const prev = deptSelect.value;
       const depts = new Set(['APEX', 'VALORANT']);
 
-Object.values(portalData.schedules || {}).forEach(list => {
+      Object.values(portalData.schedules || {}).forEach(list => {
         (list || []).forEach(e => {
           const d = normalizeDept(e.dept);
           if (d && d !== 'ALL') depts.add(d);
         });
       });
-      (portalData.vods || []).forEach(v => {
-        const d = normalizeDept(v.dept);
-        if (d && d !== 'ALL') depts.add(d);
-      });
 
-const currentVal = prev || (isSpecialOkada(currentUser) ? 'ALL' : normalizeDept(currentUser.dept));
+      const currentVal = prev || (isSpecialOkada(currentUser) ? 'ALL' : normalizeDept(currentUser.dept));
 
       deptSelect.innerHTML = '';
       const allOpt = document.createElement('option');
@@ -1280,7 +1089,7 @@ const currentVal = prev || (isSpecialOkada(currentUser) ? 'ALL' : normalizeDept(
       deptSelect.value = Array.from(deptSelect.options).some(o => o.value === currentVal) ? currentVal : 'ALL';
     }
 
-async function fetchPortalData(options = {}) {
+    async function fetchPortalData(options = {}) {
       const { silent = false } = options;
       if (!currentUser || isFetchingPortalData) return;
       isFetchingPortalData = true;
@@ -1294,17 +1103,13 @@ async function fetchPortalData(options = {}) {
 
         if (res.status === 'ok') {
           const nextSchedules = res.schedules || {};
-          const nextVods = res.vods || [];
-          const hasChanged =
-            JSON.stringify(portalData.schedules) !== JSON.stringify(nextSchedules) ||
-            JSON.stringify(portalData.vods) !== JSON.stringify(nextVods);
+          const hasChanged = JSON.stringify(portalData.schedules) !== JSON.stringify(nextSchedules);
 
           portalData.schedules = nextSchedules;
-          portalData.vods = nextVods;
 
           if (!silent || hasChanged) {
             syncDeptFilterOptions();
-            renderAll();
+            renderCalendar();
           }
         }
       } catch (err) {
@@ -1315,11 +1120,11 @@ async function fetchPortalData(options = {}) {
       }
     }
 
-function getActiveDeptFilter() {
+    function getActiveDeptFilter() {
       return document.getElementById('deptFilter').value || 'ALL';
     }
 
-function getActiveUnitFilter() {
+    function getActiveUnitFilter() {
       const el = document.getElementById('supportUnitFilter');
       return (el && el.value) ? el.value : 'DEFAULT';
     }
@@ -1341,12 +1146,10 @@ function getActiveUnitFilter() {
         const itemUnit = String(item.unit || '').toUpperCase();
         const isOkada = isOkadaEntry(item);
 
-        // 部門フィルターが指定されている場合（OKADA/ALL予定は常時表示）
         if (deptFilter !== 'ALL' && !isOkada && itemDept !== deptFilter) {
           return false;
         }
 
-        // フィルターで特定の対象（TOP / FREE / SUP / ADF / OKADA）が選ばれた場合
         if (unitFilter === 'OKADA' || unitFilter === 'ADF') {
           return isOkada || itemUnit === unitFilter;
         }
@@ -1354,12 +1157,10 @@ function getActiveUnitFilter() {
           return itemUnit === unitFilter;
         }
 
-        // 「表示: ALL」が選ばれた場合
         if (unitFilter === 'ALL') {
           return true;
         }
 
-        // 「表示: DEFAULT」時の権限別デフォルト表示
         if (adf) return true;
         if (roleStr === 'TOP') {
           return itemUnit === 'TOP' || itemUnit === 'SUP' || isOkada;
@@ -1373,31 +1174,6 @@ function getActiveUnitFilter() {
 
         return true;
       });
-    }
-
-    function renderAll() {
-      renderCalendar();
-      renderVodSelector();
-    }
-
-    function switchTab(tab) {
-      const schedSec = document.getElementById('tabSchedule');
-      const vodSec = document.getElementById('tabVod');
-      const btnSched = document.getElementById('tabBtnSchedule');
-      const btnVod = document.getElementById('tabBtnVod');
-
-      if (tab === 'schedule') {
-        schedSec.classList.remove('hidden');
-        vodSec.classList.add('hidden');
-        btnSched.className = 'tab-btn active';
-        btnVod.className = 'tab-btn inactive';
-      } else {
-        schedSec.classList.add('hidden');
-        vodSec.classList.remove('hidden');
-        btnVod.className = 'tab-btn active';
-        btnSched.className = 'tab-btn inactive';
-        renderVodSelector();
-      }
     }
 
     // ==================== CALENDAR LOGIC ====================
@@ -1420,7 +1196,7 @@ function getActiveUnitFilter() {
       const body = document.getElementById('calendarBody');
       body.innerHTML = '';
 
-const firstDay = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
+      const firstDay = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const special = isSpecialOkada(currentUser);
 
@@ -1453,12 +1229,12 @@ const firstDay = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
           <div class="entries-wrap">
         `;
 
-entries.forEach(item => {
+        entries.forEach(item => {
           const badgeClass = item.status === '△' ? 'badge-pend' : (item.status === '×' ? 'badge-ng' : 'badge-ok');
           const itemDept = normalizeDept(item.dept || currentUser.dept || 'ALL');
           const itemUnit = String(item.unit || '').trim() || (itemDept === 'ALL' ? 'ADF' : (currentUser.role || 'TOP'));
-          const unitPrefix = `<span class="unit-tag">${escapeHtml(itemDept)}/${escapeHtml(itemUnit)}</span>`;
-        html += `
+          const unitPrefix = special ? `<span class="unit-tag">${escapeHtml(itemDept)}/${escapeHtml(itemUnit)}</span>` : '';
+          html += `
             <div class="entry-badge ${badgeClass}" onclick="event.stopPropagation(); openScheduleModal('${dateStr}')" title="[${item.dept || currentUser.dept}/${item.unit}] ${item.name} (${item.status}) ${item.note || ''}">
               ${unitPrefix}${item.status} ${escapeHtml(item.name)} ${item.note ? '(' + escapeHtml(item.note) + ')' : ''}
             </div>
@@ -1471,7 +1247,7 @@ entries.forEach(item => {
       }
     }
 
-async function quickSetStatus(dateStr, status) {
+    async function quickSetStatus(dateStr, status) {
       if (!currentUser) return;
       const special = isSpecialOkada(currentUser);
       const activeDept = getActiveDeptFilter();
@@ -1601,7 +1377,7 @@ async function quickSetStatus(dateStr, status) {
       }
     }
 
-async function deleteScheduleEntry(entryId) {
+    async function deleteScheduleEntry(entryId) {
       if (!confirm('予定を削除しますか？')) return;
       setSyncing(true);
       try {
@@ -1614,244 +1390,6 @@ async function deleteScheduleEntry(entryId) {
       }
     }
 
-    // ==================== VOD & YOUTUBE TIMESTAMP LOGIC ====================
-    function extractYouTubeId(url) {
-      const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|live\/)([^#\&\?]*).*/;
-      const match = url.match(regExp);
-      return (match && match[2].length === 11) ? match[2] : null;
-    }
-
-    async function addVod() {
-      const title = document.getElementById('vodTitleInput').value.trim();
-      const url = document.getElementById('vodUrlInput').value.trim();
-      const videoId = extractYouTubeId(url);
-      if (!videoId) { alert('有効なYouTubeのURLを入力してください'); return; }
-
-      const special = isSpecialOkada(currentUser);
-      const targetUnit = special ? document.getElementById('vodUnitSelect').value : (currentUser.role || 'TOP');
-      const finalTitle = title || `無題のVOD (${new Date().toLocaleDateString()})`;
-
-      setSyncing(true);
-      try {
-        const res = await callGas({
-          action: 'addVod',
-          dept: currentUser.dept,
-          unit: targetUnit,
-          title: finalTitle,
-          videoId: videoId,
-          createdBy: currentUser.displayName
-        });
-        if (res.status === 'ok') {
-          const newVod = {
-            id: res.id,
-            dept: currentUser.dept,
-            unit: targetUnit,
-            title: finalTitle,
-            videoId: videoId,
-            createdBy: currentUser.displayName,
-            timestamps: []
-          };
-          portalData.vods.unshift(newVod);
-          document.getElementById('vodTitleInput').value = '';
-          document.getElementById('vodUrlInput').value = '';
-          selectedVodId = newVod.id;
-          renderVodSelector();
-        }
-      } finally {
-        setSyncing(false);
-      }
-    }
-
-    function renderVodSelector() {
-      const select = document.getElementById('vodSelect');
-      const deptFilter = getActiveDeptFilter();
-      const unitFilter = getActiveUnitFilter();
-      const special = isSpecialOkada(currentUser);
-
-let vods = (portalData.vods || []).filter(v => {
-        const vDept = normalizeDept(v.dept || currentUser.dept);
-        const vUnit = String(v.unit || '').toUpperCase();
-        if (deptFilter !== 'ALL' && vDept !== deptFilter) return false;
-        if (unitFilter !== 'ALL' && unitFilter !== 'DEFAULT' && vUnit !== unitFilter) return false;
-        return true;
-      });
-
-      select.innerHTML = '';
-      if (vods.length === 0) {
-        select.innerHTML = '<option value="">登録された動画はありません</option>';
-        selectedVodId = null;
-        document.getElementById('playerPlaceholder').classList.remove('hidden');
-        document.getElementById('ytPlayerContainer').classList.add('hidden');
-        renderTimestamps();
-        return;
-      }
-
-      vods.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = special ? `[${normalizeDept(v.dept || '')}/${v.unit}] ${v.title}` : v.title;
-        select.appendChild(opt);
-      });
-
-      if (!selectedVodId || !vods.some(v => v.id === selectedVodId)) {
-        selectedVodId = vods[0].id;
-      }
-      select.value = selectedVodId;
-      loadYouTubeVideo();
-      renderTimestamps();
-    }
-
-    function selectVod() {
-      selectedVodId = document.getElementById('vodSelect').value;
-      loadYouTubeVideo();
-      renderTimestamps();
-    }
-
-    async function deleteCurrentVod() {
-      if (!selectedVodId) return;
-      if (!confirm('この動画とタイムスタンプメモを削除しますか？')) return;
-      setSyncing(true);
-      try {
-        await callGas({ action: 'deleteVod', vodId: selectedVodId });
-        portalData.vods = portalData.vods.filter(v => v.id !== selectedVodId);
-        selectedVodId = null;
-        renderVodSelector();
-      } finally {
-        setSyncing(false);
-      }
-    }
-
-    function loadYouTubeVideo() {
-      const vod = portalData.vods.find(v => v.id === selectedVodId);
-      if (!vod) return;
-
-      document.getElementById('playerPlaceholder').classList.add('hidden');
-      const container = document.getElementById('ytPlayerContainer');
-      container.classList.remove('hidden');
-
-      if (ytApiReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        ytPlayer.loadVideoById(vod.videoId);
-      } else if (ytApiReady) {
-        container.innerHTML = '<div id="ytPlayerFrame"></div>';
-        ytPlayer = new YT.Player('ytPlayerFrame', {
-          width: '100%',
-          height: '100%',
-          videoId: vod.videoId,
-          playerVars: { rel: 0, modestbranding: 1 }
-        });
-      } else {
-        container.innerHTML = `<iframe style="width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${vod.videoId}?enablejsapi=1" allowfullscreen></iframe>`;
-      }
-    }
-
-    function parseTimeToSeconds(timeStr) {
-      const parts = timeStr.split(':').map(Number);
-      if (parts.some(isNaN)) return null;
-      if (parts.length === 2) return parts[0] * 60 + parts[1];
-      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-      return null;
-    }
-
-    function formatSecondsToTime(sec) {
-      sec = Math.floor(sec);
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function grabCurrentTime() {
-      if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-        document.getElementById('tsTimeInput').value = formatSecondsToTime(ytPlayer.getCurrentTime());
-      } else {
-        alert('動画を再生してから押してください');
-      }
-    }
-
-    async function addTimestamp() {
-      if (!selectedVodId) { alert('先にYouTube動画を追加してください'); return; }
-      const timeStr = document.getElementById('tsTimeInput').value.trim();
-      const comment = document.getElementById('tsCommentInput').value.trim();
-      const seconds = parseTimeToSeconds(timeStr);
-
-      if (seconds === null) { alert('時間は「12:34」または「1:05:20」の形式で入力してください'); return; }
-      if (!comment) { alert('コメントを入力してください'); return; }
-
-      const formattedTime = formatSecondsToTime(seconds);
-      setSyncing(true);
-      try {
-        const res = await callGas({
-          action: 'addTimestamp',
-          vodId: selectedVodId,
-          timeStr: formattedTime,
-          seconds: seconds,
-          comment: comment,
-          author: currentUser.displayName
-        });
-        if (res.status === 'ok') {
-          const vod = portalData.vods.find(v => v.id === selectedVodId);
-          vod.timestamps.push({
-            id: res.id,
-            timeStr: formattedTime,
-            seconds: seconds,
-            comment: comment,
-            author: currentUser.displayName
-          });
-          vod.timestamps.sort((a, b) => a.seconds - b.seconds);
-          document.getElementById('tsTimeInput').value = '';
-          document.getElementById('tsCommentInput').value = '';
-          renderTimestamps();
-        }
-      } finally {
-        setSyncing(false);
-      }
-    }
-
-    function seekToTimestamp(seconds) {
-      if (ytPlayer && typeof ytPlayer.seekTo === 'function') {
-        ytPlayer.seekTo(seconds, true);
-        ytPlayer.playVideo();
-      } else {
-        const vod = portalData.vods.find(v => v.id === selectedVodId);
-        const container = document.getElementById('ytPlayerContainer');
-        container.innerHTML = `<iframe style="width:100%; height:100%; border:none;" src="https://www.youtube.com/embed/${vod.videoId}?start=${seconds}&autoplay=1" allowfullscreen></iframe>`;
-      }
-    }
-
-    async function deleteTimestamp(tsId) {
-      setSyncing(true);
-      try {
-        await callGas({ action: 'deleteTimestamp', tsId });
-        const vod = portalData.vods.find(v => v.id === selectedVodId);
-        vod.timestamps = vod.timestamps.filter(t => t.id !== tsId);
-        renderTimestamps();
-      } finally {
-        setSyncing(false);
-      }
-    }
-
-    function renderTimestamps() {
-      const listEl = document.getElementById('timestampList');
-      const vod = portalData.vods.find(v => v.id === selectedVodId);
-
-      if (!vod || vod.timestamps.length === 0) {
-        listEl.innerHTML = '<p style="font-size:12px; color:#94A3B8; text-align:center; padding:24px 0;">タイムスタンプはまだありません。<br></p>';
-        return;
-      }
-
-      listEl.innerHTML = vod.timestamps.map(ts => `
-        <div class="ts-item">
-          <button class="ts-time-btn" onclick="seekToTimestamp(${ts.seconds})">▶ ${ts.timeStr}</button>
-          <div class="ts-comment">
-            ${escapeHtml(ts.comment)}
-            ${ts.author ? `<div style="font-size:11px; color:#64748B; margin-top:2px;">by ${escapeHtml(ts.author)}</div>` : ''}
-          </div>
-          <button class="btn-del-text" onclick="deleteTimestamp('${ts.id}')">削除</button>
-        </div>
-      `).join('');
-    }
-
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, match => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1860,3 +1398,4 @@ let vods = (portalData.vods || []).filter(v => {
   </script>
 </body>
 </html>
+```[cite: 14]

@@ -589,7 +589,7 @@
       align-items: center;
       gap: 2px;
     }
-    .quick-mark-btn {
+.quick-mark-btn {
       width: 20px;
       height: 20px;
       border-radius: 4px;
@@ -605,6 +605,16 @@
       padding: 0;
       transition: transform 0.08s ease, background-color 0.12s ease;
     }
+    @media (min-width: 641px) {
+      .cell-actions { gap: 4px; }
+      .quick-mark-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+    }
+    
     .quick-mark-btn:hover { transform: scale(1.06); }
     .quick-ok { color: #065F46; border-color: #A7F3D0; background-color: #ECFDF5; }
     .quick-pend { color: #92400E; border-color: #FDE68A; background-color: #FFFBEB; }
@@ -1051,10 +1061,13 @@
     let currentMonth = 11;
     let selectedDateStr = '';
     let selectedVodId = null;
-    let ytPlayer = null;
+let ytPlayer = null;
     let ytApiReady = false;
+    let autoSyncTimer = null;
+    let isFetchingPortalData = false;
 
     const SESSION_KEY = 'addform_portal_session_v1';
+    const AUTO_SYNC_INTERVAL_MS = 1000;
 
 // OKADA（ADF）かどうか
     function isAdf(user = currentUser) {
@@ -1089,13 +1102,41 @@
       tag.src = "https://www.youtube.com/iframe_api";
       document.getElementsByTagName('script')[0].parentNode.insertBefore(tag, document.getElementsByTagName('script')[0]);
 
-      const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       if (saved && saved.user && (Date.now() - saved.timestamp < 24 * 60 * 60 * 1000)) {
         currentUser = saved.user;
         initPortalUI();
         fetchPortalData();
+        startAutoSync();
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!currentUser) return;
+        if (document.hidden) {
+          stopAutoSync();
+        } else {
+          fetchPortalData({ silent: true });
+          startAutoSync();
+        }
+      });
     };
+
+    function startAutoSync() {
+      stopAutoSync();
+      autoSyncTimer = setInterval(() => {
+        if (!currentUser || document.hidden) return;
+        const modalOpen = !document.getElementById('scheduleModal').classList.contains('hidden');
+        if (modalOpen) return;
+        fetchPortalData({ silent: true });
+      }, AUTO_SYNC_INTERVAL_MS);
+    }
+
+    function stopAutoSync() {
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+    }
 
     function onYouTubeIframeAPIReady() {
       ytApiReady = true;
@@ -1137,8 +1178,9 @@ function setSyncing(isSyncing, text = 'ADD...') {
             user: currentUser,
             timestamp: Date.now()
           }));
-          initPortalUI();
+initPortalUI();
           await fetchPortalData();
+          startAutoSync();
         } else {
           errEl.textContent = res.message || 'ログインに失敗しました';
           errEl.classList.remove('hidden');
@@ -1152,7 +1194,8 @@ function setSyncing(isSyncing, text = 'ADD...') {
       }
     }
 
-    function logout() {
+function logout() {
+      stopAutoSync();
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       document.getElementById('portalScreen').classList.add('hidden');
@@ -1237,27 +1280,38 @@ const currentVal = prev || (isSpecialOkada(currentUser) ? 'ALL' : normalizeDept(
       deptSelect.value = Array.from(deptSelect.options).some(o => o.value === currentVal) ? currentVal : 'ALL';
     }
 
-    async function fetchPortalData() {
-      if (!currentUser) return;
-      setSyncing(true);
+async function fetchPortalData(options = {}) {
+      const { silent = false } = options;
+      if (!currentUser || isFetchingPortalData) return;
+      isFetchingPortalData = true;
+      if (!silent) setSyncing(true);
       try {
-// GAS側でFREE等が弾かれないよう、取得はALLで依頼し、画面側(filterScheduleEntries)で制御する
-const res = await callGas({
+        const res = await callGas({
           action: 'getData',
           dept: 'ALL',
           role: 'ADMIN'
         });
-        
+
         if (res.status === 'ok') {
-          portalData.schedules = res.schedules || {};
-          portalData.vods = res.vods || [];
-          syncDeptFilterOptions();
-          renderAll();
+          const nextSchedules = res.schedules || {};
+          const nextVods = res.vods || [];
+          const hasChanged =
+            JSON.stringify(portalData.schedules) !== JSON.stringify(nextSchedules) ||
+            JSON.stringify(portalData.vods) !== JSON.stringify(nextVods);
+
+          portalData.schedules = nextSchedules;
+          portalData.vods = nextVods;
+
+          if (!silent || hasChanged) {
+            syncDeptFilterOptions();
+            renderAll();
+          }
         }
       } catch (err) {
         console.error(err);
       } finally {
-        setSyncing(false);
+        isFetchingPortalData = false;
+        if (!silent) setSyncing(false);
       }
     }
 

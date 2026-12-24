@@ -938,7 +938,7 @@
           <div class="vod-col">
             <div class="card-with-dark-header">
               <div class="card-header-dark">
-                <span class="accent-orange">＋</span> New VOD Log（YouTube動画を追加）
+                <span class="accent-orange">＋</span> New VOD Log
               </div>
               <div class="card-body-padded">
                 <div class="form-row">
@@ -946,9 +946,9 @@
                     <option value="TOP">TOP用</option>
                     <option value="FREE">FREE用</option>
                   </select>
-                  <input id="vodTitleInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="タイトル（例：12/23 スクリム）">
+                  <input id="vodTitleInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="保存タイトル（例：12/23 スクリム）">
                   <input id="vodUrlInput" type="text" class="input-box" style="flex:1; min-width:160px;" placeholder="YouTube URLを貼り付け">
-                  <button class="btn-black" onclick="addVod()">追加 ＋</button>
+                  <button class="btn-black" onclick="addVod()">ADD +</button>
                 </div>
               </div>
             </div>
@@ -978,11 +978,11 @@
               <div class="ts-form-box">
                 <div class="form-row">
                   <input id="tsTimeInput" type="text" class="input-box" style="max-width:120px; font-family:monospace; font-weight:700;" placeholder="時間 (12:34)">
-                  <button type="button" class="btn-gray" onclick="grabCurrentTime()">⏱ 今の時間を取得</button>
+                  <button type="button" class="btn-gray" onclick="grabCurrentTime()">⏱ 今の動画時間を取得</button>
                 </div>
                 <div class="form-row">
                   <input id="tsCommentInput" type="text" class="input-box" style="flex:1;" placeholder="気づき・改善点・コメントを入力...">
-                  <button class="btn-black" onclick="addTimestamp()">記録 ＋</button>
+                  <button class="btn-black" onclick="addTimestamp()">ADD +</button>
                 </div>
               </div>
 
@@ -1836,7 +1836,7 @@ let vods = (portalData.vods || []).filter(v => {
       const vod = portalData.vods.find(v => v.id === selectedVodId);
 
       if (!vod || vod.timestamps.length === 0) {
-        listEl.innerHTML = '<p style="font-size:12px; color:#94A3B8; text-align:center; padding:24px 0;">タイムスタンプはまだありません。<br>再生中の気になるシーンを記録しましょう。</p>';
+        listEl.innerHTML = '<p style="font-size:12px; color:#94A3B8; text-align:center; padding:24px 0;">タイムスタンプはまだありません。<br></p>';
         return;
       }
 

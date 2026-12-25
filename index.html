@@ -1252,11 +1252,11 @@ return true;
         });
 
         html += `</div>`;
-        cell.innerHTML = html;
+cell.innerHTML = html;
         body.appendChild(cell);
       }
-    }
-// 最終週の空きマスを埋めて7列を綺麗に揃える
+
+      // 最終週の空きマスを埋めて7列を綺麗に揃える
       const totalCells = firstDay + daysInMonth;
       const remainder = totalCells % 7;
       if (remainder !== 0) {
@@ -1267,6 +1267,7 @@ return true;
           body.appendChild(emptyCell);
         }
       }
+    }
     
     async function quickSetStatus(dateStr, status) {
       if (!currentUser) return;

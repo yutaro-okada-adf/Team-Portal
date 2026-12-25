@@ -20,7 +20,6 @@
     .accent-orange { color: #FF5500; }
     .hidden { display: none !important; }
 
-    /* ==================== BRAND LOGO (PC/MOBILE完全統一) ==================== */
     .brand-logo-wrap {
       display: inline-flex;
       align-items: baseline;
@@ -38,7 +37,6 @@
       color: #111111;
     }
 
-    /* ==================== LOGIN SCREEN ==================== */
     .login-wrapper {
       min-height: 100vh;
       display: flex;
@@ -151,7 +149,6 @@
       text-align: center;
     }
 
-    /* ==================== HEADER (ANALYTICS PC/MOBILE完全統一) ==================== */
     .top-orange-line {
       height: 5px;
       background-color: #FF5500;
@@ -257,7 +254,6 @@
       white-space: nowrap;
     }
 
-    /* ==================== MOBILE HEADER & LAYOUT ==================== */
     @media (max-width: 640px) {
       .header-inner {
         padding: 12px 14px;
@@ -291,7 +287,6 @@
       }
     }
 
-    /* ==================== SUB BANNER (SLOGAN BAR - ANALYTICS完全統一) ==================== */
     .main-container {
       flex: 1;
       width: 100%;
@@ -362,7 +357,6 @@
     .role-FREE { background-color: #2563EB; }
     .role-SUP, .role-ADF, .role-SUPPORT, .role-ADMIN { background-color: #111827; }
 
-    /* ==================== COMMON CARDS & BUTTONS ==================== */
     .card {
       background-color: #FFFFFF;
       border-radius: 12px;
@@ -434,7 +428,6 @@
     }
     .btn-del-text:hover { text-decoration: underline; }
 
-    /* ==================== SCHEDULE TAB ==================== */
     .cal-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -643,7 +636,6 @@
       margin-right: 4px;
     }
 
-    /* ==================== MODAL ==================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -897,7 +889,6 @@
     const SESSION_KEY = 'addform_portal_session_v1';
     const AUTO_SYNC_INTERVAL_MS = 10000;
 
-    // OKADA（ADF）かどうか
     function isAdf(user = currentUser) {
       if (!user) return false;
       const roleStr = String(user.role || '').toUpperCase();
@@ -905,14 +896,12 @@
       return roleStr === 'ADF' || deptStr === 'ALL';
     }
 
-    // SUP（コーチ等）かどうか
     function isSup(user = currentUser) {
       if (!user) return false;
       const roleStr = String(user.role || '').toUpperCase();
       return roleStr === 'SUP' || roleStr === 'SUPPORT';
     }
 
-    // 全部門・全権限の管理操作（ユニット選択など）が可能か
     function isSpecialOkada(user = currentUser) {
       return isAdf(user);
     }
@@ -977,7 +966,6 @@
       return await res.json();
     }
 
-    // ==================== AUTHENTICATION ====================
     async function handleLogin(e) {
       e.preventDefault();
       const id = document.getElementById('loginIdInput').value.trim();
@@ -1191,7 +1179,6 @@ return true;
       });
     }
 
-    // ==================== CALENDAR LOGIC ====================
     function changeMonth(delta) {
       currentMonth += delta;
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
@@ -1261,7 +1248,6 @@ cell.innerHTML = html;
         body.appendChild(cell);
       }
 
-      // 最終週の空きマスを埋めて7列を綺麗に揃える
       const totalCells = firstDay + daysInMonth;
       const remainder = totalCells % 7;
       if (remainder !== 0) {

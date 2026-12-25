@@ -1173,13 +1173,17 @@
         }
 
 return true;
-      }).sort((a, b) =>
-        String(a.name || '').trim().localeCompare(
+      }).sort((a, b) => {
+        const aIsOkada = isOkadaEntry(a);
+        const bIsOkada = isOkadaEntry(b);
+        if (aIsOkada !== bIsOkada) return aIsOkada ? -1 : 1;
+
+        return String(a.name || '').trim().localeCompare(
           String(b.name || '').trim(),
           'ja',
           { sensitivity: 'base' }
-        )
-      );
+        );
+      });
     }
 
     // ==================== CALENDAR LOGIC ====================
@@ -1252,7 +1256,18 @@ return true;
         body.appendChild(cell);
       }
     }
-
+// 最終週の空きマスを埋めて7列を綺麗に揃える
+      const totalCells = firstDay + daysInMonth;
+      const remainder = totalCells % 7;
+      if (remainder !== 0) {
+        const trailingEmpty = 7 - remainder;
+        for (let i = 0; i < trailingEmpty; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'calendar-cell empty';
+          body.appendChild(emptyCell);
+        }
+      }
+    
     async function quickSetStatus(dateStr, status) {
       if (!currentUser) return;
       const special = isSpecialOkada(currentUser);

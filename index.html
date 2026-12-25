@@ -1172,8 +1172,14 @@
           return itemUnit === 'TOP' || isOkada;
         }
 
-        return true;
-      });
+return true;
+      }).sort((a, b) =>
+        String(a.name || '').trim().localeCompare(
+          String(b.name || '').trim(),
+          'ja',
+          { sensitivity: 'base' }
+        )
+      );
     }
 
     // ==================== CALENDAR LOGIC ====================
